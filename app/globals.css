@@ -2906,6 +2906,7 @@ a.lb-link {
     color: var(--ink-faint);
     border-color: var(--ink-faint);
     cursor: not-allowed;
+    pointer-events: none;
   }
 
   /* Cruceta: cruz de 3×3 casillas; las esquinas quedan vacías. */

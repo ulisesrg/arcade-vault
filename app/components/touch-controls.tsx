@@ -118,6 +118,8 @@ export function TouchControls({
       disabled={!enabled[button]}
       draggable={false}
       onPointerDown={(e: PointerEvent<HTMLButtonElement>) => {
+        // React no filtra los eventos de puntero de un botón deshabilitado.
+        if (!enabled[button]) return;
         e.preventDefault();
         // Con el puntero capturado, el dedo puede salirse del botón sin soltarlo.
         e.currentTarget.setPointerCapture(e.pointerId);

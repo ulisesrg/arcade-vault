@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, type PointerEvent } from "react";
+import Link from "next/link";
 import type { TouchButton } from "../games/registry";
+import { isSkinId, SKIN_IDS, SKIN_LABELS } from "../games/skins";
+import { useSkin } from "./skin-provider";
 
 // El mando no habla con los motores: emite `KeyboardEvent` sintéticos en
 // `window`, que es donde los cuatro motores ya escuchan (`input.ts`).
@@ -57,9 +60,19 @@ interface Hold {
 export interface TouchControlsProps {
   /** Botones con función en el juego actual (`real.touch`); el resto va deshabilitado. */
   enabled: Record<TouchButton, boolean>;
+  paused: boolean;
+  onTogglePause: () => void;
+  /** Destino de SALIR (`/juegos/<id>`). */
+  exitHref: string;
 }
 
-export function TouchControls({ enabled }: TouchControlsProps) {
+export function TouchControls({
+  enabled,
+  paused,
+  onTogglePause,
+  exitHref,
+}: TouchControlsProps) {
+  const { skin, setSkin } = useSkin();
   // Botones que están pulsados ahora mismo y sus temporizadores de repetición.
   const holds = useRef(new Map<TouchButton, Hold>());
 
@@ -132,6 +145,30 @@ export function TouchControls({ enabled }: TouchControlsProps) {
           {renderButton("b", "ab-b")}
           {renderButton("a", "ab-a")}
         </div>
+      </div>
+      <div className="touch-strip">
+        <button type="button" className="btn yellow" onClick={onTogglePause}>
+          {paused ? "REANUDAR" : "PAUSA"}
+        </button>
+        <select
+          className="touch-skin"
+          aria-label="Skin de los juegos"
+          value={skin}
+          onChange={(e) => {
+            if (isSkinId(e.target.value)) setSkin(e.target.value);
+            // Devuelve el foco al juego: si no, el select se queda con las flechas.
+            e.target.blur();
+          }}
+        >
+          {SKIN_IDS.map((id) => (
+            <option key={id} value={id}>
+              {SKIN_LABELS[id]}
+            </option>
+          ))}
+        </select>
+        <Link href={exitHref} className="btn ghost">
+          SALIR
+        </Link>
       </div>
     </div>
   );

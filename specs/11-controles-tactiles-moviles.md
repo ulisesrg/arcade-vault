@@ -39,19 +39,20 @@ Los motores ya aceptan las teclas por `window` (`keydown`/`keyup` con `KeyboardE
 - El **teclado sigue funcionando** en la versión móvil (y en escritorio nada cambia): el mando suma una vía de entrada, no sustituye a la otra.
 - La franja con PAUSA, skin y SALIR reutiliza el estado de `GamePlayer` (`paused`, `setPaused`) y el contexto de skin (`useSkin`, `SKIN_IDS`, `SKIN_LABELS`).
 - Evitar gestos del navegador sobre el mando: `touch-action: none`, `user-select: none`, `-webkit-touch-callout: none` y `contextmenu` cancelado, para que mantener pulsado no seleccione, haga zoom ni haga scroll.
-- Ajuste de espacio del reproductor en < 768 px: márgenes y relleno reducidos de `.av-player` y `.crt` para que canvas y mando quepan en pantalla sin scroll en un móvil de 375×667.
+- Ajuste de espacio del reproductor en < 768 px: márgenes y relleno reducidos de `.av-player` y `.crt` para que canvas y mando quepan en pantalla sin scroll en un móvil de 375×667, y se oculta la barra inferior del marco (`.crt-bottom`), que a ese ancho se parte en varias líneas.
+- Maquetación del modal "FIN DEL JUEGO" en < 768 px: el campo de iniciales y GUARDAR PUNTUACIÓN se apilan y el botón ocupa todo el ancho, porque en una fila el botón se sale de la pantalla a 320-375 px.
 - Actualizar `CLAUDE.md` (mando táctil, campo del registro y breakpoint).
 
 **Out of scope (para futuros specs):**
 
 - Arrastrar el dedo sobre el canvas de Arkanoid (la paleta solo se mueve con ◀ ▶ en móvil).
 - Gestos de deslizamiento (swipe) en Snake o Tetris.
-- Botón FIN en móvil: la partida termina por derrota o victoria; el modal "FIN DEL JUEGO" no cambia.
+- Botón FIN en móvil: la partida termina por derrota o victoria; el contenido y el flujo del modal "FIN DEL JUEGO" no cambian.
 - Orientación horizontal con el mando a los lados, bloqueo de orientación y pantalla completa.
 - Vibración háptica, sonido al tocar y gamepad físico (Gamepad API).
 - Pausa automática al cambiar de pestaña o al girar el móvil.
 - Personalizar o reubicar el mando, o ajustar su tamaño.
-- Rediseñar la nav global, el resto de rutas o el modal de fin para móvil.
+- Rediseñar la nav global o el resto de rutas para móvil.
 - Redimensionar el canvas (`devicePixelRatio`) o cambiar los motores.
 - Tests automatizados (no hay runner configurado).
 
@@ -132,6 +133,7 @@ Convenciones:
 - [ ] SALIR lleva a `/juegos/<id>`.
 - [ ] La puntuación se ve en el canvas de cada juego durante la partida (y las vidas o el nivel donde el juego los tiene), de modo que no hace falta el HUD global.
 - [ ] En móvil, derrota o victoria abren el modal "FIN DEL JUEGO", se guarda la puntuación y "JUGAR DE NUEVO" reinicia con el mando funcionando.
+- [ ] A 320 px y 375 px, el modal "FIN DEL JUEGO" muestra el campo de iniciales y GUARDAR PUNTUACIÓN completos y apilados, sin salirse de la pantalla ni provocar scroll horizontal.
 - [ ] Con un teclado conectado (o en escritorio con la ventana estrecha) las flechas, Espacio y X siguen controlando los juegos, solas o combinadas con el mando.
 - [ ] Los motores (`app/games/*/engine.ts` e `input.ts`) no tienen cambios en el diff de esta spec.
 - [ ] Sin errores de consola ni de hidratación a 375 px y a 1280 px.
@@ -148,6 +150,10 @@ Convenciones:
 - **Sí:** emitir `KeyboardEvent` sintéticos en `window`. Los cuatro motores ya escuchan ahí, así que no hay que tocarlos y el teclado y el mando conviven sin código nuevo en la entrada. **No:** añadir un API de entrada táctil a cada motor (cuatro cambios y más riesgo).
 - **Sí:** activar la versión móvil con `max-width: 767px` solo por CSS. Decisión del usuario (ancho < 768 px). **No:** `(pointer: coarse)` ni JS (`matchMedia`): CSS evita diferencias de hidratación. Consecuencia aceptada: un móvil en horizontal (≥ 768 px de ancho) ve el HUD global y no el mando.
 - **Sí:** el teclado sigue activo en la versión móvil. Decisión del usuario.
+- **Sí:** flechas del D-pad dibujadas con CSS (`::after` con `clip-path`, mismo tamaño y rotadas). Decisión del usuario tras ver que los glifos ▲ ▼ ◀ ▶ de la fuente miden distinto. **No:** usar los glifos de texto.
+- **Sí:** A y B en diagonal casi tocándose, con B 30 px más a la izquierda, y D-pad algo más a la izquierda. Ajuste pedido por el usuario sobre el primer diseño (rejilla 2×2 con hueco).
+- **Sí:** ocultar `.crt-bottom` en móvil. A 320-375 px se parte en varias líneas y ocupa un espacio que necesita el mando. **No:** reducir su tipografía.
+- **Sí:** apilar el campo de iniciales y el botón de guardar del modal de fin en móvil. Decisión del usuario, que vio el botón salirse de la pantalla; se mueve al alcance porque un criterio exige poder guardar la puntuación en móvil. Solo cambia la maquetación, no el contenido ni el flujo.
 - **Sí:** en Arkanoid, solo ◀ ▶ en móvil, sin arrastrar el dedo. Decisión del usuario; mantiene el mando idéntico y los motores intactos.
 - **Sí:** repetir `keydown` al mantener ◀ ▶ ▼ (250 ms de retardo, 80 ms de intervalo). Tetris encola cada `keydown` y no tiene movimiento continuo; en Asteroids y Arkanoid la repetición no cambia nada porque leen el estado de la tecla.
 - **Sí:** mantener la nav global y las demás rutas sin cambios. El objetivo es jugar, no rediseñar el sitio para móvil.
@@ -174,7 +180,7 @@ Convenciones:
 - Orientación horizontal, bloqueo de orientación o pantalla completa.
 - Vibración, sonido al tocar o Gamepad API.
 - Pausa automática al cambiar de pestaña o girar el móvil.
-- Cambios en los motores, en la nav global, en otras rutas o en el modal de fin.
+- Cambios en los motores, en la nav global, en otras rutas o en el contenido y el flujo del modal de fin.
 - `devicePixelRatio` o cambios de resolución del canvas.
 - Tests automatizados.
 

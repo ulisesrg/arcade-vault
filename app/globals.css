@@ -2876,8 +2876,7 @@ a.lb-link {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
-    max-width: 340px;
+    width: calc(100% + 8px);
   }
 
   /* Botón base: sin gestos del navegador (scroll, zoom, menú al mantener). */
@@ -2922,7 +2921,12 @@ a.lb-link {
   .touch-dpad .touch-btn {
     width: var(--cell);
     height: var(--cell);
-    font-size: 18px;
+    /* La flecha es el ::after (los glifos miden distinto). Con flex, y no
+       grid, el texto de tamaño 0 no abre una fila propia y queda centrada. */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
     clip-path: polygon(
       6px 0,
       calc(100% - 6px) 0,
@@ -2933,6 +2937,22 @@ a.lb-link {
       0 calc(100% - 6px),
       0 6px
     );
+  }
+  .touch-dpad .touch-btn::after {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    clip-path: polygon(50% 10%, 92% 90%, 8% 90%);
+  }
+  .dpad-right::after {
+    transform: rotate(90deg);
+  }
+  .dpad-down::after {
+    transform: rotate(180deg);
+  }
+  .dpad-left::after {
+    transform: rotate(270deg);
   }
   .touch-dpad::before {
     content: "";
@@ -2955,10 +2975,11 @@ a.lb-link {
 
   /* A y B en diagonal, como en una consola portátil: A arriba a la derecha. */
   .touch-ab {
-    display: grid;
-    grid-template-columns: repeat(2, var(--round));
-    grid-template-rows: repeat(2, var(--round));
-    gap: 6px;
+    position: relative;
+    /* Diagonal con los círculos casi tocándose (desplazamiento de 0,75
+       diámetros) y B 30 px más a la izquierda que en vertical. */
+    width: calc(var(--round) * 1.75 + 30px);
+    height: calc(var(--round) * 1.75);
   }
   .touch-ab .touch-btn {
     width: var(--round);
@@ -2968,7 +2989,9 @@ a.lb-link {
     border-width: 2px;
   }
   .ab-a {
-    grid-area: 1 / 2;
+    position: absolute;
+    top: 0;
+    right: 0;
     color: var(--magenta);
     border-color: var(--magenta);
   }
@@ -2977,7 +3000,9 @@ a.lb-link {
     box-shadow: inset 0 0 12px rgba(255, 0, 110, 0.55);
   }
   .ab-b {
-    grid-area: 2 / 1;
+    position: absolute;
+    bottom: 0;
+    left: 0;
     color: var(--yellow);
     border-color: var(--yellow);
   }
@@ -3020,5 +3045,21 @@ a.lb-link {
   .touch-skin:focus-visible {
     outline: 2px solid var(--cyan);
     outline-offset: 2px;
+  }
+
+  /* Modal "FIN DEL JUEGO": el campo de iniciales y GUARDAR PUNTUACIÓN no
+     caben en una fila a 320-375 px; se apilan y el botón ocupa todo el ancho. */
+  .modal {
+    padding: 24px 18px;
+  }
+  .modal .input-row {
+    flex-direction: column;
+  }
+  .modal .input-row input {
+    flex: none;
+    width: 100%;
+  }
+  .modal .input-row .btn {
+    width: 100%;
   }
 }

@@ -7,6 +7,7 @@ import type { Game } from "../data/games";
 import { REAL_GAMES } from "../games/registry";
 import { useSession } from "./session-provider";
 import { useSkin } from "./skin-provider";
+import { TouchControls } from "./touch-controls";
 
 // Si la Server Action ni siquiera responde (p. ej. sin red) no hay mensaje del
 // servidor: se usa este texto genérico, sin detalles del error.
@@ -155,6 +156,14 @@ export function GamePlayer({ game }: { game: Game }) {
           <span>CARGA · 1MB</span>
         </div>
       </div>
+
+      {/* Mando táctil: se muestra solo en < 768 px (CSS, paso 6). */}
+      <TouchControls
+        enabled={real.touch}
+        paused={paused}
+        onTogglePause={() => setPaused((p) => !p)}
+        exitHref={`/juegos/${game.id}`}
+      />
 
       {over && (
         <div className="modal-bd">

@@ -785,15 +785,21 @@ a {
 /* Cover de APILADOR: pozo con una pieza cayendo y su fantasma donde aterrizará. */
 .cover-tetris {
   background:
-    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><path d='M120 0V300M140 0V300M160 0V300M180 0V300M200 0V300M220 0V300M240 0V300M260 0V300M280 0V300M100 20H300M100 40H300M100 60H300M100 80H300M100 100H300M100 120H300M100 140H300M100 160H300M100 180H300M100 200H300M100 220H300M100 240H300M100 260H300M100 280H300' stroke='%2322222e' stroke-width='1'/><rect x='100' y='0' width='200' height='300' fill='none' stroke='%232a2a3a'/><rect x='101' y='281' width='18' height='18' fill='%234dd0e1'/><rect x='101' y='281' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='121' y='281' width='18' height='18' fill='%234dd0e1'/><rect x='121' y='281' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='141' y='281' width='18' height='18' fill='%234dd0e1'/><rect x='141' y='281' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='101' y='261' width='18' height='18' fill='%234dd0e1'/><rect x='101' y='261' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='121' y='261' width='18' height='18' fill='%23ba68c8'/><rect x='121' y='261' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='141' y='261' width='18' height='18' fill='%23ba68c8'/><rect x='141' y='261' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='121' y='241' width='18' height='18' fill='%23ba68c8'/><rect x='121' y='241' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='101' y='241' width='18' height='18' fill='%23e57373'/><rect x='101' y='241' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='221' y='281' width='18' height='18' fill='%2381c784'/><rect x='221' y='281' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='241' y='281' width='18' height='18' fill='%2381c784'/><rect x='241' y='281' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='261' y='281' width='18' height='18' fill='%23ffb74d'/><rect x='261' y='281' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='281' y='281' width='18' height='18' fill='%23ffb74d'/><rect x='281' y='281' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='221' y='261' width='18' height='18' fill='%2381c784'/><rect x='221' y='261' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='241' y='261' width='18' height='18' fill='%23ffd54f'/><rect x='241' y='261' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='261' y='261' width='18' height='18' fill='%23ffd54f'/><rect x='261' y='261' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='281' y='261' width='18' height='18' fill='%23ffb74d'/><rect x='281' y='261' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='241' y='241' width='18' height='18' fill='%23ffd54f'/><rect x='241' y='241' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='261' y='241' width='18' height='18' fill='%23ffd54f'/><rect x='261' y='241' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='281' y='241' width='18' height='18' fill='%2390caf9'/><rect x='281' y='241' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='281' y='221' width='18' height='18' fill='%2390caf9'/><rect x='281' y='221' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='181' y='261' width='18' height='18' fill='%23ba68c8' fill-opacity='.2'/><rect x='161' y='281' width='18' height='18' fill='%23ba68c8' fill-opacity='.2'/><rect x='181' y='281' width='18' height='18' fill='%23ba68c8' fill-opacity='.2'/><rect x='201' y='281' width='18' height='18' fill='%23ba68c8' fill-opacity='.2'/><g filter='url(%23g)'><rect x='181' y='61' width='18' height='18' fill='%23ba68c8'/><rect x='181' y='61' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='161' y='81' width='18' height='18' fill='%23ba68c8'/><rect x='161' y='81' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='181' y='81' width='18' height='18' fill='%23ba68c8'/><rect x='181' y='81' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='201' y='81' width='18' height='18' fill='%23ba68c8'/><rect x='201' y='81' width='18' height='4' fill='white' fill-opacity='.12'/></g><defs><filter id='g' x='-50%25' y='-50%25' width='200%25' height='200%25'><feGaussianBlur stdDeviation='4' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs></svg>") center / cover no-repeat,
-    radial-gradient(circle at 50% 30%, rgba(245, 255, 0, 0.14), transparent 40%),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><path d='M120 0V300M140 0V300M160 0V300M180 0V300M200 0V300M220 0V300M240 0V300M260 0V300M280 0V300M100 20H300M100 40H300M100 60H300M100 80H300M100 100H300M100 120H300M100 140H300M100 160H300M100 180H300M100 200H300M100 220H300M100 240H300M100 260H300M100 280H300' stroke='%2322222e' stroke-width='1'/><rect x='100' y='0' width='200' height='300' fill='none' stroke='%232a2a3a'/><rect x='101' y='281' width='18' height='18' fill='%234dd0e1'/><rect x='101' y='281' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='121' y='281' width='18' height='18' fill='%234dd0e1'/><rect x='121' y='281' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='141' y='281' width='18' height='18' fill='%234dd0e1'/><rect x='141' y='281' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='101' y='261' width='18' height='18' fill='%234dd0e1'/><rect x='101' y='261' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='121' y='261' width='18' height='18' fill='%23ba68c8'/><rect x='121' y='261' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='141' y='261' width='18' height='18' fill='%23ba68c8'/><rect x='141' y='261' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='121' y='241' width='18' height='18' fill='%23ba68c8'/><rect x='121' y='241' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='101' y='241' width='18' height='18' fill='%23e57373'/><rect x='101' y='241' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='221' y='281' width='18' height='18' fill='%2381c784'/><rect x='221' y='281' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='241' y='281' width='18' height='18' fill='%2381c784'/><rect x='241' y='281' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='261' y='281' width='18' height='18' fill='%23ffb74d'/><rect x='261' y='281' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='281' y='281' width='18' height='18' fill='%23ffb74d'/><rect x='281' y='281' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='221' y='261' width='18' height='18' fill='%2381c784'/><rect x='221' y='261' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='241' y='261' width='18' height='18' fill='%23ffd54f'/><rect x='241' y='261' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='261' y='261' width='18' height='18' fill='%23ffd54f'/><rect x='261' y='261' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='281' y='261' width='18' height='18' fill='%23ffb74d'/><rect x='281' y='261' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='241' y='241' width='18' height='18' fill='%23ffd54f'/><rect x='241' y='241' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='261' y='241' width='18' height='18' fill='%23ffd54f'/><rect x='261' y='241' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='281' y='241' width='18' height='18' fill='%2390caf9'/><rect x='281' y='241' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='281' y='221' width='18' height='18' fill='%2390caf9'/><rect x='281' y='221' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='181' y='261' width='18' height='18' fill='%23ba68c8' fill-opacity='.2'/><rect x='161' y='281' width='18' height='18' fill='%23ba68c8' fill-opacity='.2'/><rect x='181' y='281' width='18' height='18' fill='%23ba68c8' fill-opacity='.2'/><rect x='201' y='281' width='18' height='18' fill='%23ba68c8' fill-opacity='.2'/><g filter='url(%23g)'><rect x='181' y='61' width='18' height='18' fill='%23ba68c8'/><rect x='181' y='61' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='161' y='81' width='18' height='18' fill='%23ba68c8'/><rect x='161' y='81' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='181' y='81' width='18' height='18' fill='%23ba68c8'/><rect x='181' y='81' width='18' height='4' fill='white' fill-opacity='.12'/><rect x='201' y='81' width='18' height='18' fill='%23ba68c8'/><rect x='201' y='81' width='18' height='4' fill='white' fill-opacity='.12'/></g><defs><filter id='g' x='-50%25' y='-50%25' width='200%25' height='200%25'><feGaussianBlur stdDeviation='4' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs></svg>")
+      center / cover no-repeat,
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(245, 255, 0, 0.14),
+      transparent 40%
+    ),
     radial-gradient(circle at 50% 100%, #14142a, #07070f);
 }
 
 /* Cover de ROMPEBLOQUES: muro con huecos, la bola con estela y la paleta. */
 .cover-arkanoid {
   background:
-    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect x='20' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='20' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='58' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='58' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='96' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='96' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='134' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='134' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='172' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='172' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='210' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='210' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='248' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='248' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='286' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='286' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='324' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='324' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='362' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='362' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='20' y='46' width='36' height='16' fill='%23ffe600'/><rect x='20' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='58' y='46' width='36' height='16' fill='%23ffe600'/><rect x='58' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='96' y='46' width='36' height='16' fill='%23ffe600'/><rect x='96' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='134' y='46' width='36' height='16' fill='%23ffe600'/><rect x='134' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='172' y='46' width='36' height='16' fill='%23ffe600'/><rect x='172' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='210' y='46' width='36' height='16' fill='%23ffe600'/><rect x='210' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='248' y='46' width='36' height='16' fill='%23ffe600'/><rect x='248' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='286' y='46' width='36' height='16' fill='%23ffe600'/><rect x='286' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='324' y='46' width='36' height='16' fill='%23ffe600'/><rect x='324' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='362' y='46' width='36' height='16' fill='%23ffe600'/><rect x='362' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='20' y='64' width='36' height='16' fill='%2300f5ff'/><rect x='20' y='64' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='96' y='64' width='36' height='16' fill='%2300f5ff'/><rect x='96' y='64' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='134' y='64' width='36' height='16' fill='%2300f5ff'/><rect x='134' y='64' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='172' y='64' width='36' height='16' fill='%2300f5ff'/><rect x='172' y='64' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='210' y='64' width='36' height='16' fill='%2300f5ff'/><rect x='210' y='64' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='286' y='64' width='36' height='16' fill='%2300f5ff'/><rect x='286' y='64' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='362' y='64' width='36' height='16' fill='%2300f5ff'/><rect x='362' y='64' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='20' y='82' width='36' height='16' fill='%23ff00c8'/><rect x='20' y='82' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='172' y='82' width='36' height='16' fill='%23ff00c8'/><rect x='172' y='82' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='210' y='82' width='36' height='16' fill='%23ff00c8'/><rect x='210' y='82' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='324' y='82' width='36' height='16' fill='%23ff00c8'/><rect x='324' y='82' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='362' y='82' width='36' height='16' fill='%23ff00c8'/><rect x='362' y='82' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='20' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='20' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='58' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='58' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='134' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='134' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='172' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='172' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='210' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='210' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='248' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='248' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='324' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='324' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='362' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='362' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><circle cx='120' cy='230' r='3' fill='white' fill-opacity='0.12'/><circle cx='136' cy='214' r='4' fill='white' fill-opacity='0.2'/><circle cx='152' cy='198' r='5' fill='white' fill-opacity='0.3'/><circle cx='168' cy='182' r='6' fill='white' fill-opacity='0.45'/><g filter='url(%23g)'><circle cx='186' cy='164' r='8' fill='white'/></g><rect x='96' y='270' width='84' height='10' rx='3' fill='%23ff00c8'/><rect x='96' y='270' width='84' height='3' fill='white' fill-opacity='.3'/><defs><filter id='g' x='-200%25' y='-200%25' width='500%25' height='500%25'><feGaussianBlur stdDeviation='4' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs></svg>") center / cover no-repeat,
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect x='20' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='20' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='58' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='58' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='96' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='96' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='134' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='134' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='172' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='172' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='210' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='210' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='248' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='248' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='286' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='286' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='324' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='324' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='362' y='28' width='36' height='16' fill='%23ff3b3b'/><rect x='362' y='28' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='20' y='46' width='36' height='16' fill='%23ffe600'/><rect x='20' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='58' y='46' width='36' height='16' fill='%23ffe600'/><rect x='58' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='96' y='46' width='36' height='16' fill='%23ffe600'/><rect x='96' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='134' y='46' width='36' height='16' fill='%23ffe600'/><rect x='134' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='172' y='46' width='36' height='16' fill='%23ffe600'/><rect x='172' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='210' y='46' width='36' height='16' fill='%23ffe600'/><rect x='210' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='248' y='46' width='36' height='16' fill='%23ffe600'/><rect x='248' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='286' y='46' width='36' height='16' fill='%23ffe600'/><rect x='286' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='324' y='46' width='36' height='16' fill='%23ffe600'/><rect x='324' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='362' y='46' width='36' height='16' fill='%23ffe600'/><rect x='362' y='46' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='20' y='64' width='36' height='16' fill='%2300f5ff'/><rect x='20' y='64' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='96' y='64' width='36' height='16' fill='%2300f5ff'/><rect x='96' y='64' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='134' y='64' width='36' height='16' fill='%2300f5ff'/><rect x='134' y='64' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='172' y='64' width='36' height='16' fill='%2300f5ff'/><rect x='172' y='64' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='210' y='64' width='36' height='16' fill='%2300f5ff'/><rect x='210' y='64' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='286' y='64' width='36' height='16' fill='%2300f5ff'/><rect x='286' y='64' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='362' y='64' width='36' height='16' fill='%2300f5ff'/><rect x='362' y='64' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='20' y='82' width='36' height='16' fill='%23ff00c8'/><rect x='20' y='82' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='172' y='82' width='36' height='16' fill='%23ff00c8'/><rect x='172' y='82' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='210' y='82' width='36' height='16' fill='%23ff00c8'/><rect x='210' y='82' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='324' y='82' width='36' height='16' fill='%23ff00c8'/><rect x='324' y='82' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='362' y='82' width='36' height='16' fill='%23ff00c8'/><rect x='362' y='82' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='20' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='20' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='58' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='58' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='134' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='134' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='172' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='172' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='210' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='210' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='248' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='248' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='324' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='324' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><rect x='362' y='100' width='36' height='16' fill='%23ff4fa3'/><rect x='362' y='100' width='36' height='3' fill='white' fill-opacity='.25'/><circle cx='120' cy='230' r='3' fill='white' fill-opacity='0.12'/><circle cx='136' cy='214' r='4' fill='white' fill-opacity='0.2'/><circle cx='152' cy='198' r='5' fill='white' fill-opacity='0.3'/><circle cx='168' cy='182' r='6' fill='white' fill-opacity='0.45'/><g filter='url(%23g)'><circle cx='186' cy='164' r='8' fill='white'/></g><rect x='96' y='270' width='84' height='10' rx='3' fill='%23ff00c8'/><rect x='96' y='270' width='84' height='3' fill='white' fill-opacity='.3'/><defs><filter id='g' x='-200%25' y='-200%25' width='500%25' height='500%25'><feGaussianBlur stdDeviation='4' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs></svg>")
+      center / cover no-repeat,
     radial-gradient(circle at 50% 85%, rgba(255, 0, 200, 0.2), transparent 45%),
     radial-gradient(circle at 50% 50%, #12082a, #05030c);
 }
@@ -801,9 +807,18 @@ a {
 /* Cover de VÍBORA: el tablero de 20×15, la víbora serpenteando hacia una fruta. */
 .cover-snake {
   background:
-    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><path d='M20 0V300M40 0V300M60 0V300M80 0V300M100 0V300M120 0V300M140 0V300M160 0V300M180 0V300M200 0V300M220 0V300M240 0V300M260 0V300M280 0V300M300 0V300M320 0V300M340 0V300M360 0V300M380 0V300M0 20H400M0 40H400M0 60H400M0 80H400M0 100H400M0 120H400M0 140H400M0 160H400M0 180H400M0 200H400M0 220H400M0 240H400M0 260H400M0 280H400' stroke='%2300f5ff' stroke-opacity='.07' stroke-width='1'/><rect x='.5' y='.5' width='399' height='299' fill='none' stroke='%2300f5ff' stroke-opacity='.25'/><rect x='42' y='222' width='16' height='16' rx='5' fill='%231fa30a'/><rect x='62' y='222' width='16' height='16' rx='5' fill='%2320a70a'/><rect x='82' y='222' width='16' height='16' rx='5' fill='%2321ac0b'/><rect x='102' y='222' width='16' height='16' rx='5' fill='%2323b00b'/><rect x='122' y='222' width='16' height='16' rx='5' fill='%2324b50c'/><rect x='142' y='222' width='16' height='16' rx='5' fill='%2325b90c'/><rect x='162' y='222' width='16' height='16' rx='5' fill='%2326bd0d'/><rect x='162' y='202' width='16' height='16' rx='5' fill='%2328c20d'/><rect x='162' y='182' width='16' height='16' rx='5' fill='%2329c60e'/><rect x='162' y='162' width='16' height='16' rx='5' fill='%232aca0e'/><rect x='162' y='142' width='16' height='16' rx='5' fill='%232bcf0f'/><rect x='182' y='142' width='16' height='16' rx='5' fill='%232dd30f'/><rect x='202' y='142' width='16' height='16' rx='5' fill='%232ed810'/><rect x='222' y='142' width='16' height='16' rx='5' fill='%232fdc10'/><rect x='242' y='142' width='16' height='16' rx='5' fill='%2330e011'/><rect x='262' y='142' width='16' height='16' rx='5' fill='%2332e511'/><rect x='282' y='142' width='16' height='16' rx='5' fill='%2333e912'/><rect x='282' y='122' width='16' height='16' rx='5' fill='%2334ed12'/><rect x='282' y='102' width='16' height='16' rx='5' fill='%2335f213'/><rect x='282' y='82' width='16' height='16' rx='5' fill='%2337f613'/><rect x='302' y='82' width='16' height='16' rx='5' fill='%2338fb14'/><g filter='url(%23g)'><rect x='321' y='81' width='18' height='18' rx='6' fill='%23b6ff9e'/><circle cx='333' cy='86' r='2' fill='%2307120b'/><circle cx='333' cy='94' r='2' fill='%2307120b'/></g><g filter='url(%23g)'><circle cx='370' cy='91' r='7.5' fill='%23ff2e63'/><circle cx='367.5' cy='88' r='2' fill='white' fill-opacity='.45'/><path d='M370 84q1 -5 5 -5q-1 4 -5 5z' fill='%2339ff14'/></g><defs><filter id='g' x='-80%25' y='-80%25' width='260%25' height='260%25'><feGaussianBlur stdDeviation='3' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs></svg>") center / cover no-repeat,
-    radial-gradient(circle at 90% 25%, rgba(255, 46, 99, 0.16), transparent 35%),
-    radial-gradient(circle at 50% 100%, rgba(57, 255, 20, 0.1), transparent 55%),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><path d='M20 0V300M40 0V300M60 0V300M80 0V300M100 0V300M120 0V300M140 0V300M160 0V300M180 0V300M200 0V300M220 0V300M240 0V300M260 0V300M280 0V300M300 0V300M320 0V300M340 0V300M360 0V300M380 0V300M0 20H400M0 40H400M0 60H400M0 80H400M0 100H400M0 120H400M0 140H400M0 160H400M0 180H400M0 200H400M0 220H400M0 240H400M0 260H400M0 280H400' stroke='%2300f5ff' stroke-opacity='.07' stroke-width='1'/><rect x='.5' y='.5' width='399' height='299' fill='none' stroke='%2300f5ff' stroke-opacity='.25'/><rect x='42' y='222' width='16' height='16' rx='5' fill='%231fa30a'/><rect x='62' y='222' width='16' height='16' rx='5' fill='%2320a70a'/><rect x='82' y='222' width='16' height='16' rx='5' fill='%2321ac0b'/><rect x='102' y='222' width='16' height='16' rx='5' fill='%2323b00b'/><rect x='122' y='222' width='16' height='16' rx='5' fill='%2324b50c'/><rect x='142' y='222' width='16' height='16' rx='5' fill='%2325b90c'/><rect x='162' y='222' width='16' height='16' rx='5' fill='%2326bd0d'/><rect x='162' y='202' width='16' height='16' rx='5' fill='%2328c20d'/><rect x='162' y='182' width='16' height='16' rx='5' fill='%2329c60e'/><rect x='162' y='162' width='16' height='16' rx='5' fill='%232aca0e'/><rect x='162' y='142' width='16' height='16' rx='5' fill='%232bcf0f'/><rect x='182' y='142' width='16' height='16' rx='5' fill='%232dd30f'/><rect x='202' y='142' width='16' height='16' rx='5' fill='%232ed810'/><rect x='222' y='142' width='16' height='16' rx='5' fill='%232fdc10'/><rect x='242' y='142' width='16' height='16' rx='5' fill='%2330e011'/><rect x='262' y='142' width='16' height='16' rx='5' fill='%2332e511'/><rect x='282' y='142' width='16' height='16' rx='5' fill='%2333e912'/><rect x='282' y='122' width='16' height='16' rx='5' fill='%2334ed12'/><rect x='282' y='102' width='16' height='16' rx='5' fill='%2335f213'/><rect x='282' y='82' width='16' height='16' rx='5' fill='%2337f613'/><rect x='302' y='82' width='16' height='16' rx='5' fill='%2338fb14'/><g filter='url(%23g)'><rect x='321' y='81' width='18' height='18' rx='6' fill='%23b6ff9e'/><circle cx='333' cy='86' r='2' fill='%2307120b'/><circle cx='333' cy='94' r='2' fill='%2307120b'/></g><g filter='url(%23g)'><circle cx='370' cy='91' r='7.5' fill='%23ff2e63'/><circle cx='367.5' cy='88' r='2' fill='white' fill-opacity='.45'/><path d='M370 84q1 -5 5 -5q-1 4 -5 5z' fill='%2339ff14'/></g><defs><filter id='g' x='-80%25' y='-80%25' width='260%25' height='260%25'><feGaussianBlur stdDeviation='3' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs></svg>")
+      center / cover no-repeat,
+    radial-gradient(
+      circle at 90% 25%,
+      rgba(255, 46, 99, 0.16),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(57, 255, 20, 0.1),
+      transparent 55%
+    ),
     radial-gradient(circle at 50% 50%, #07120b, #020503);
 }
 
@@ -2814,5 +2829,238 @@ a.lb-link {
   .tick-row {
     opacity: 1;
     animation: none;
+  }
+}
+
+/* ===== Mando táctil del reproductor (SPEC 11) =====
+   Solo en < 768 px: sin HUD global y con cruceta a la izquierda, A/B a la
+   derecha y, debajo, PAUSA / skin / SALIR a modo de Start-Select.
+   Va al final del archivo para ganar a las reglas de .player-hud y .crt. */
+.touch-controls {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .player-hud {
+    display: none;
+  }
+  .av-player {
+    margin: 12px auto;
+    padding: 0 12px 20px;
+  }
+  .crt {
+    padding: 10px;
+    border-radius: 18px;
+    box-shadow:
+      0 0 0 4px #1b1b22,
+      0 0 0 5px #2a2a35,
+      0 18px 50px -20px rgba(0, 245, 255, 0.35);
+  }
+  .crt-bottom {
+    display: none;
+  }
+
+  .touch-controls {
+    --cell: clamp(48px, 15.5vw, 62px);
+    --round: clamp(54px, 17vw, 68px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 18px;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .touch-pad {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: calc(100% + 8px);
+  }
+
+  /* Botón base: sin gestos del navegador (scroll, zoom, menú al mantener). */
+  .touch-btn {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    font-family: var(--pixel);
+    background: var(--bg-3);
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    transition:
+      transform 60ms ease,
+      background-color 60ms,
+      box-shadow 60ms;
+  }
+  .touch-btn:active:not(:disabled) {
+    transform: scale(0.94);
+    background: rgba(0, 245, 255, 0.28);
+    box-shadow: inset 0 0 12px rgba(0, 245, 255, 0.55);
+  }
+  .touch-btn:disabled {
+    opacity: 0.3;
+    color: var(--ink-faint);
+    border-color: var(--ink-faint);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Cruceta: cruz de 3×3 casillas; las esquinas quedan vacías. */
+  .touch-dpad {
+    display: grid;
+    grid-template-columns: repeat(3, var(--cell));
+    grid-template-rows: repeat(3, var(--cell));
+    grid-template-areas:
+      ". up ."
+      "left . right"
+      ". down .";
+  }
+  .touch-dpad .touch-btn {
+    width: var(--cell);
+    height: var(--cell);
+    /* La flecha es el ::after (los glifos miden distinto). Con flex, y no
+       grid, el texto de tamaño 0 no abre una fila propia y queda centrada. */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
+    clip-path: polygon(
+      6px 0,
+      calc(100% - 6px) 0,
+      100% 6px,
+      100% calc(100% - 6px),
+      calc(100% - 6px) 100%,
+      6px 100%,
+      0 calc(100% - 6px),
+      0 6px
+    );
+  }
+  .touch-dpad .touch-btn::after {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    clip-path: polygon(50% 10%, 92% 90%, 8% 90%);
+  }
+  .dpad-right::after {
+    transform: rotate(90deg);
+  }
+  .dpad-down::after {
+    transform: rotate(180deg);
+  }
+  .dpad-left::after {
+    transform: rotate(270deg);
+  }
+  .touch-dpad::before {
+    content: "";
+    grid-area: 2 / 2;
+    background: var(--bg-3);
+    border-block: 1px solid rgba(0, 245, 255, 0.35);
+  }
+  .dpad-up {
+    grid-area: up;
+  }
+  .dpad-left {
+    grid-area: left;
+  }
+  .dpad-right {
+    grid-area: right;
+  }
+  .dpad-down {
+    grid-area: down;
+  }
+
+  /* A y B en diagonal, como en una consola portátil: A arriba a la derecha. */
+  .touch-ab {
+    position: relative;
+    /* Diagonal con los círculos casi tocándose (desplazamiento de 0,75
+       diámetros) y B 30 px más a la izquierda que en vertical. */
+    width: calc(var(--round) * 1.75 + 30px);
+    height: calc(var(--round) * 1.75);
+  }
+  .touch-ab .touch-btn {
+    width: var(--round);
+    height: var(--round);
+    border-radius: 50%;
+    font-size: 16px;
+    border-width: 2px;
+  }
+  .ab-a {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: var(--magenta);
+    border-color: var(--magenta);
+  }
+  .ab-a:active:not(:disabled) {
+    background: rgba(255, 0, 110, 0.28);
+    box-shadow: inset 0 0 12px rgba(255, 0, 110, 0.55);
+  }
+  .ab-b {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    color: var(--yellow);
+    border-color: var(--yellow);
+  }
+  .ab-b:active:not(:disabled) {
+    background: rgba(245, 255, 0, 0.22);
+    box-shadow: inset 0 0 12px rgba(245, 255, 0, 0.5);
+  }
+
+  /* Franja PAUSA / skin / SALIR, centrada bajo el mando. */
+  .touch-strip {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 340px;
+  }
+  .touch-strip .btn {
+    flex: 1;
+    min-height: 44px;
+    padding: 10px 8px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+  .touch-skin {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 8px;
+    font-family: var(--pixel);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+    background: var(--bg-2);
+    border: 1px solid var(--ink-faint);
+    color-scheme: dark;
+    text-align: center;
+    text-align-last: center;
+  }
+  .touch-skin:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+  }
+
+  /* Modal "FIN DEL JUEGO": el campo de iniciales y GUARDAR PUNTUACIÓN no
+     caben en una fila a 320-375 px; se apilan y el botón ocupa todo el ancho. */
+  .modal {
+    padding: 24px 18px;
+  }
+  .modal .input-row {
+    flex-direction: column;
+  }
+  .modal .input-row input {
+    flex: none;
+    width: 100%;
+  }
+  .modal .input-row .btn {
+    width: 100%;
   }
 }

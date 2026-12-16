@@ -1,6 +1,6 @@
 # SPEC 11 — Controles táctiles para jugar en el móvil
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 05, SPEC 07, SPEC 09, SPEC 10
 > **Date:** 2026-12-15
 > **Objective:** Permitir jugar a los cuatro juegos reales en pantallas de menos de 768 px con un mando táctil (D-pad y botones A/B) bajo el canvas, sin el HUD global y conservando el teclado.

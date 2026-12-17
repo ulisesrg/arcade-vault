@@ -6,6 +6,7 @@
 import type { ComponentType } from "react";
 import { ArkanoidCanvas } from "../components/arkanoid-canvas";
 import { AsteroidsCanvas } from "../components/asteroids-canvas";
+import { FroggerCanvas } from "../components/frogger-canvas";
 import { SnakeCanvas } from "../components/snake-canvas";
 import { TetrisCanvas } from "../components/tetris-canvas";
 import type { SkinId } from "./skins";
@@ -67,6 +68,19 @@ export const REAL_GAMES: Record<string, RealGameEntry> = {
     Canvas: SnakeCanvas,
     hud: { lives: false, level: true },
     // solo las cuatro flechas
+    touch: {
+      up: true,
+      down: true,
+      left: true,
+      right: true,
+      a: false,
+      b: false,
+    },
+  },
+  frogger: {
+    Canvas: FroggerCanvas,
+    hud: { lives: true, level: true },
+    // solo las cuatro flechas: un salto por pulsación
     touch: {
       up: true,
       down: true,

@@ -103,7 +103,7 @@ No se introducen nuevas tablas ni tipos TypeScript — se reutilizan `GameRow` y
    Tipos locales (no exportados):
 
    ```ts
-   type Direction = 'up' | 'down' | 'left' | 'right';
+   type Direction = "up" | "down" | "left" | "right";
    interface Lane {
      row: number;
      speed: number;
@@ -113,7 +113,7 @@ No se introducen nuevas tablas ni tipos TypeScript — se reutilizan `GameRow` y
    interface Entity {
      col: number;
      width: number;
-     type: 'car' | 'truck' | 'log' | 'turtle';
+     type: "car" | "truck" | "log" | "turtle";
      submerged?: boolean;
    }
    interface Frog {
@@ -251,3 +251,15 @@ No se introducen nuevas tablas ni tipos TypeScript — se reutilizan `GameRow` y
 - **No: RLS en este spec** — las tablas quedan abiertas (INSERT y SELECT públicos). Razón: se mitiga en el spec futuro de seguridad.
 
 - **No: Realtime en leaderboards** — los scores se ven al recargar. Razón: la complejidad de subscriptions no aporta valor mientras haya pocos jugadores activos.
+
+### Ajustes acordados al implementar (2026-12-17)
+
+Esta spec nació como borrador de game jam, antes de fijarse el contrato de los juegos reales (specs 05, 06 y 10). Al ejecutar `/spec-impl-game` se acordó lo siguiente; donde choca con el texto de arriba, manda esta sección.
+
+- **Contrato del repo en lugar de componente y play-page propios.** Motor TypeScript puro en `app/games/frogger/` (`createFrogger(canvas, callbacks)` con `{ pause, resume, destroy }`), wrapper `app/components/frogger-canvas.tsx`, entrada en `REAL_GAMES` y reproductor `/juegos/[id]/jugar` con `GamePlayer`. Se descartan `components/games/FroggerGame.tsx`, `app/games/frogger/play/page.tsx`, `dynamic(..., { ssr: false })`, el modal propio y `av_player_name`: el guardado lo hace `saveScore`. P / Esc y PAUSA los gestiona `GamePlayer`.
+- **Base de datos por migración.** El INSERT se hace con `supabase/migrations/20261217204823_frogger.sql`: `sort_order` 4, color `green` (la paleta solo admite `cyan`, `magenta`, `yellow` y `green`; `lime` no existe) y política `scores_insert_real_games` ampliada con `alter policy`, sin `drop`. También se añade `frogger` a `REAL_GAME_IDS`, `.cover-frogger` en `app/globals.css` y una fila en `references/implemented-games.md`.
+- **Canvas 800 × 600, cuadrícula de 20 × 15 celdas de 40 px.** Es el tamaño de los demás juegos y encaja en el marco CRT 4:3. Sustituye al 480 × 640 del Scope y al 640 × 560 de los criterios. Filas: 0 HUD y barra de tiempo, 1 bocas, 2-7 río, 8 zona segura, 9-13 carretera, 14 inicio. Las 5 bocas ocupan las columnas 1-2, 5-6, 9-10, 13-14 y 17-18.
+- **Velocidades en px/s con `dt` limitado**, equivalentes a las de px/frame de la spec a 60 fps.
+- **Controles táctiles.** Quedan fuera de esta spec, pero `touch` en el registry lleva las cuatro flechas activas. El resto del móvil lo revisa `mobile-porter`.
+- **Skins.** Se crea `clasico`; `neon` y `retro` las completa `skin-designer` al terminar.
+- **Fuera de alcance, sin cambios:** mosca en las bocas, cocodrilo disfrazado y animaciones de muerte elaboradas.

@@ -1,0 +1,423 @@
+// Motor de Frogger: estado, bucle con requestAnimationFrame, update y draw.
+// Diseñado desde cero (no hay código de referencia). No usa variables globales ni
+// `document`: todo vive dentro de createFrogger(). Las reglas puras están en frogger.ts.
+// Todo se dibuja con primitivas del canvas: no hay assets que cargar.
+
+import {
+  CANVAS_H,
+  CANVAS_W,
+  CELL,
+  GOAL_COLS,
+  GOAL_WIDTH,
+  HOP_MS,
+  MAX_DT,
+  ROW_GOALS,
+  ROW_HUD,
+  ROW_RIVER_BOT,
+  ROW_RIVER_TOP,
+  ROW_ROAD_BOT,
+  ROW_ROAD_TOP,
+  ROW_SAFE_MID,
+  ROW_START,
+  type Dir,
+} from "./constants";
+import {
+  advanceHop,
+  advanceLanes,
+  createInitialState,
+  roundTimeFor,
+  startHop,
+  type Entity,
+  type Lane,
+} from "./frogger";
+import { createInput } from "./input";
+import { FROGGER_SKINS, type FroggerPalette } from "./skins";
+import { DEFAULT_SKIN, type SkinId } from "../skins";
+
+export interface FroggerCallbacks {
+  onScore: (score: number) => void; // al cambiar la puntuación
+  onLives: (lives: number) => void; // al perder una vida (y al iniciar, con 3)
+  onLevel: (level: number) => void; // al subir de nivel (y al iniciar, con 1)
+  onGameOver: () => void; // una sola vez, al quedarse sin vidas
+}
+
+export interface FroggerHandle {
+  pause: () => void;
+  resume: () => void; // reinicia la marca de tiempo
+  setSkin: (id: SkinId) => void; // cambia la paleta sin reiniciar la partida
+  destroy: () => void; // cancela el rAF y quita los listeners
+}
+
+const FACING_ANGLE: Record<Dir, number> = {
+  up: 0,
+  right: Math.PI / 2,
+  down: Math.PI,
+  left: -Math.PI / 2,
+};
+
+export function createFrogger(
+  canvas: HTMLCanvasElement,
+  callbacks: FroggerCallbacks,
+  options: { skin?: SkinId } = {},
+): FroggerHandle {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Frogger: el canvas no tiene contexto 2D");
+
+  let pal: FroggerPalette = FROGGER_SKINS[options.skin ?? DEFAULT_SKIN];
+  const input = createInput();
+
+  // ── Estado ──────────────────────────────────────────────────────────────────
+  const state = createInitialState();
+  let facing: Dir = "up";
+  let pendingDir: Dir | null = null; // un solo salto en espera mientras la rana salta
+
+  let paused = false;
+  let destroyed = false;
+  let rafId: number | null = null;
+  let lastTime: number | null = null;
+
+  // Callbacks solo cuando el valor cambia.
+  let lastScore = 0;
+  let lastLives = -1;
+  let lastLevel = 0;
+
+  function sync(): void {
+    if (state.score !== lastScore) {
+      lastScore = state.score;
+      callbacks.onScore(state.score);
+    }
+    if (state.lives !== lastLives) {
+      lastLives = state.lives;
+      callbacks.onLives(state.lives);
+    }
+    if (state.level !== lastLevel) {
+      lastLevel = state.level;
+      callbacks.onLevel(state.level);
+    }
+  }
+
+  // ── Update ──────────────────────────────────────────────────────────────────
+  function applyInput(): void {
+    const dirs = input.drain();
+    if (dirs.length > 0) pendingDir = dirs[dirs.length - 1];
+    const frog = state.frog;
+    if (!frog.animating && pendingDir) {
+      if (startHop(frog, pendingDir)) facing = pendingDir;
+      pendingDir = null;
+    }
+  }
+
+  function update(dt: number): void {
+    advanceLanes(state.lanes, dt);
+    applyInput();
+    if (state.frog.animating) advanceHop(state.frog, dt * 1000);
+    state.timeLeft = Math.max(0, state.timeLeft - dt);
+    sync();
+  }
+
+  // ── Draw: zonas ─────────────────────────────────────────────────────────────
+  function fillRows(c: CanvasRenderingContext2D, from: number, to: number) {
+    c.fillRect(0, from * CELL, CANVAS_W, (to - from + 1) * CELL);
+  }
+
+  function drawZones(c: CanvasRenderingContext2D): void {
+    c.fillStyle = pal.background;
+    c.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+    c.fillStyle = pal.goalZone;
+    fillRows(c, ROW_GOALS, ROW_GOALS);
+    c.fillStyle = pal.river;
+    fillRows(c, ROW_RIVER_TOP, ROW_RIVER_BOT);
+    c.fillStyle = pal.safe;
+    fillRows(c, ROW_SAFE_MID, ROW_SAFE_MID);
+    c.fillStyle = pal.road;
+    fillRows(c, ROW_ROAD_TOP, ROW_ROAD_BOT);
+    c.fillStyle = pal.safe;
+    fillRows(c, ROW_START, ROW_START);
+
+    // Marcas entre carriles de la carretera.
+    c.strokeStyle = pal.roadMarking;
+    c.lineWidth = 2;
+    c.setLineDash([18, 18]);
+    c.beginPath();
+    for (let row = ROW_ROAD_TOP + 1; row <= ROW_ROAD_BOT; row++) {
+      c.moveTo(0, row * CELL);
+      c.lineTo(CANVAS_W, row * CELL);
+    }
+    c.stroke();
+    c.setLineDash([]);
+
+    // Bocas de destino.
+    for (let i = 0; i < GOAL_COLS.length; i++) {
+      const x = GOAL_COLS[i] * CELL;
+      const y = ROW_GOALS * CELL + 4;
+      const w = GOAL_WIDTH * CELL;
+      c.fillStyle = pal.goalMouth;
+      c.fillRect(x, y, w, CELL - 8);
+      c.strokeStyle = pal.goalBorder;
+      c.lineWidth = 2;
+      c.strokeRect(x + 1, y + 1, w - 2, CELL - 10);
+      if (state.goals[i])
+        drawFrog(c, x + w / 2, y + (CELL - 8) / 2, "up", 1, 0);
+    }
+  }
+
+  // ── Draw: entidades ─────────────────────────────────────────────────────────
+  function drawCar(c: CanvasRenderingContext2D, lane: Lane, e: Entity): void {
+    const x = e.col * CELL + 3;
+    const y = lane.row * CELL + 7;
+    const w = e.width * CELL - 6;
+    const h = CELL - 14;
+    c.fillStyle = pal.cars[e.variant % pal.cars.length];
+    c.beginPath();
+    c.roundRect(x, y, w, h, 5);
+    c.fill();
+    // Parabrisas en el lado hacia el que avanza.
+    c.fillStyle = pal.carWheel;
+    c.fillRect(lane.dir === 1 ? x + w - 12 : x + 5, y + 3, 7, h - 6);
+    // Ruedas.
+    for (const fx of [0.2, 0.8]) {
+      for (const fy of [0, 1]) {
+        c.beginPath();
+        c.arc(x + w * fx, y + h * fy, 4, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+  }
+
+  function drawTruck(c: CanvasRenderingContext2D, lane: Lane, e: Entity): void {
+    const x = e.col * CELL + 2;
+    const y = lane.row * CELL + 6;
+    const w = e.width * CELL - 4;
+    const h = CELL - 12;
+    const cab = CELL * 0.8;
+    const trailerX = lane.dir === 1 ? x : x + cab;
+    const cabX = lane.dir === 1 ? x + w - cab : x;
+    c.fillStyle = pal.truck;
+    c.fillRect(trailerX, y, w - cab, h);
+    c.fillStyle = pal.truckCab;
+    c.beginPath();
+    c.roundRect(cabX, y, cab, h, 4);
+    c.fill();
+    c.fillStyle = pal.carWheel;
+    for (const fx of [0.15, 0.5, 0.85]) {
+      for (const fy of [0, 1]) {
+        c.beginPath();
+        c.arc(x + w * fx, y + h * fy, 4, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+  }
+
+  function drawLog(c: CanvasRenderingContext2D, lane: Lane, e: Entity): void {
+    const x = e.col * CELL + 1;
+    const y = lane.row * CELL + 5;
+    const w = e.width * CELL - 2;
+    const h = CELL - 10;
+    c.fillStyle = pal.log;
+    c.beginPath();
+    c.roundRect(x, y, w, h, 8);
+    c.fill();
+    c.strokeStyle = pal.logGrain;
+    c.lineWidth = 2;
+    c.beginPath();
+    for (const fy of [0.33, 0.66]) {
+      c.moveTo(x + 8, y + h * fy);
+      c.lineTo(x + w - 8, y + h * fy);
+    }
+    c.stroke();
+  }
+
+  function drawTurtles(c: CanvasRenderingContext2D, lane: Lane, e: Entity) {
+    const cy = (lane.row + 0.5) * CELL;
+    for (let i = 0; i < e.width; i++) {
+      const cx = (e.col + i + 0.5) * CELL;
+      if (e.submerged) {
+        c.strokeStyle = pal.turtleSubmerged;
+        c.lineWidth = 2;
+        c.beginPath();
+        c.arc(cx, cy, 14, 0, Math.PI * 2);
+        c.stroke();
+        continue;
+      }
+      c.fillStyle = pal.turtle;
+      c.beginPath();
+      c.arc(cx, cy, 15, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = pal.turtleShell;
+      c.beginPath();
+      c.arc(cx, cy, 9, 0, Math.PI * 2);
+      c.fill();
+    }
+  }
+
+  function drawLanes(c: CanvasRenderingContext2D): void {
+    for (const lane of state.lanes) {
+      for (const e of lane.entities) {
+        if (e.kind === "car") drawCar(c, lane, e);
+        else if (e.kind === "truck") drawTruck(c, lane, e);
+        else if (e.kind === "log") drawLog(c, lane, e);
+        else drawTurtles(c, lane, e);
+      }
+    }
+  }
+
+  // ── Draw: rana ──────────────────────────────────────────────────────────────
+  /** `jump` va de 0 a 1 durante el salto: estira las patas y agranda la rana. */
+  function drawFrog(
+    c: CanvasRenderingContext2D,
+    cx: number,
+    cy: number,
+    dir: Dir,
+    scale: number,
+    jump: number,
+  ): void {
+    c.save();
+    c.translate(cx, cy);
+    c.rotate(FACING_ANGLE[dir]);
+    c.scale(scale, scale);
+    c.shadowColor = pal.frog;
+    c.shadowBlur = pal.glow;
+    c.fillStyle = pal.frog;
+    // Patas: cortas en reposo, extendidas en el salto.
+    const reach = 11 + jump * 6;
+    for (const sx of [-1, 1]) {
+      for (const sy of [-1, 1]) {
+        c.beginPath();
+        c.ellipse(sx * reach, sy * 8, 5, 3.5, sx * sy * 0.5, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+    // Cuerpo: elipse de 28 × 24.
+    c.beginPath();
+    c.ellipse(0, 0, 14, 12, 0, 0, Math.PI * 2);
+    c.fill();
+    c.shadowBlur = 0;
+    // Ojos.
+    for (const sx of [-1, 1]) {
+      c.fillStyle = pal.frogEye;
+      c.beginPath();
+      c.arc(sx * 7, -8, 4, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = pal.frogPupil;
+      c.beginPath();
+      c.arc(sx * 7, -9, 2, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.restore();
+  }
+
+  function drawPlayer(c: CanvasRenderingContext2D): void {
+    const f = state.frog;
+    let col = f.col;
+    let row = f.row;
+    let jump = 0;
+    if (f.animating) {
+      const t = Math.min(f.animT / HOP_MS, 1);
+      col += (f.targetCol - f.col) * t;
+      row += (f.targetRow - f.row) * t;
+      jump = Math.sin(t * Math.PI);
+    }
+    drawFrog(
+      c,
+      (col + 0.5) * CELL,
+      (row + 0.5) * CELL,
+      facing,
+      1 + jump * 0.25,
+      jump,
+    );
+  }
+
+  // ── Draw: HUD interno ───────────────────────────────────────────────────────
+  function drawHud(c: CanvasRenderingContext2D): void {
+    c.font = "bold 18px monospace";
+    c.textBaseline = "top";
+    c.lineJoin = "round";
+    c.lineWidth = 4;
+    c.strokeStyle = pal.hudOutline;
+    c.fillStyle = pal.hudText;
+    const y = ROW_HUD * CELL + 6;
+
+    c.textAlign = "left";
+    const score = `Puntos: ${state.score}`;
+    c.strokeText(score, 12, y);
+    c.fillText(score, 12, y);
+
+    c.textAlign = "center";
+    const level = `Nivel: ${state.level}`;
+    c.strokeText(level, CANVAS_W / 2, y);
+    c.fillText(level, CANVAS_W / 2, y);
+
+    // Vidas: una rana pequeña por vida.
+    for (let i = 0; i < state.lives; i++) {
+      drawFrog(c, CANVAS_W - 24 - i * 30, ROW_HUD * CELL + 15, "up", 0.55, 0);
+    }
+
+    // Barra de tiempo: ancho proporcional, verde → amarillo → rojo.
+    const ratio = state.timeLeft / roundTimeFor(state.level);
+    c.fillStyle =
+      ratio > 0.5 ? pal.timeOk : ratio > 0.25 ? pal.timeWarn : pal.timeLow;
+    c.fillRect(0, ROW_HUD * CELL + 31, CANVAS_W * ratio, 6);
+  }
+
+  function draw(): void {
+    const c = ctx!;
+    drawZones(c);
+    drawLanes(c);
+    drawPlayer(c);
+    drawHud(c);
+  }
+
+  // ── Bucle ───────────────────────────────────────────────────────────────────
+  function loop(ts: number): void {
+    rafId = null;
+    if (destroyed || paused) return;
+    const dt = lastTime === null ? 0 : Math.min((ts - lastTime) / 1000, MAX_DT);
+    lastTime = ts;
+    update(dt);
+    draw();
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function cancelLoop(): void {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  // ── Arranque ────────────────────────────────────────────────────────────────
+  input.attach();
+  sync(); // onLives(3) y onLevel(1) iniciales; onScore no cambia aún
+  draw();
+  rafId = requestAnimationFrame(loop);
+
+  return {
+    pause() {
+      if (destroyed || paused) return;
+      paused = true;
+      cancelLoop();
+      pendingDir = null;
+      input.setActive(false); // descarta las flechas mientras dura la pausa
+    },
+    resume() {
+      if (destroyed || !paused) return;
+      paused = false;
+      // Evita el salto de dt tras la pausa.
+      lastTime = null;
+      input.setActive(true);
+      rafId = requestAnimationFrame(loop);
+    },
+    setSkin(id) {
+      pal = FROGGER_SKINS[id];
+      // En pausa no corre el bucle: redibuja para ver el cambio.
+      if (!destroyed && paused) draw();
+    },
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      cancelLoop();
+      input.detach();
+    },
+  };
+}

@@ -2,18 +2,27 @@
 // temporizadores. Las colisiones y las rondas llegan en los pasos siguientes.
 
 import {
+  COLS,
+  HOP_MS,
+  INITIAL_LIVES,
   MIN_ROUND_TIME_S,
   RIVER_SPEED_MAX,
   RIVER_SPEED_MIN,
   ROAD_SPEED_MAX,
   ROAD_SPEED_MIN,
+  ROW_GOALS,
   ROW_RIVER_TOP,
   ROW_ROAD_TOP,
+  ROW_START,
   ROUND_TIME_S,
   ROUND_TIME_STEP_S,
+  CELL,
+  GOAL_COUNT,
   SPEED_GROWTH_PER_LEVEL,
+  START_COL,
   TURTLE_SUBMERGED_S,
   TURTLE_VISIBLE_S,
+  type Dir,
 } from "./constants";
 
 export type EntityKind = "car" | "truck" | "log" | "turtle";
@@ -242,4 +251,85 @@ export function buildLanes(level: number): Lane[] {
     ...RIVER.map((def) => buildLane(def, "river", level)),
     ...ROAD.map((def) => buildLane(def, "road", level)),
   ];
+}
+
+// ── Estado inicial ──────────────────────────────────────────────────────────
+export function createFrog(): Frog {
+  return {
+    col: START_COL,
+    row: ROW_START,
+    animating: false,
+    animT: 0,
+    targetCol: START_COL,
+    targetRow: ROW_START,
+  };
+}
+
+export function createInitialState(): FroggerState {
+  return {
+    frog: createFrog(),
+    lanes: buildLanes(1),
+    goals: Array.from({ length: GOAL_COUNT }, () => false),
+    lives: INITIAL_LIVES,
+    score: 0,
+    level: 1,
+    timeLeft: roundTimeFor(1),
+    bestRow: ROW_START,
+  };
+}
+
+// ── Movimiento de carriles ──────────────────────────────────────────────────
+/**
+ * Avanza `dt` segundos todas las entidades. Al salir por un lado reaparecen
+ * `span` celdas atrás, fuera de pantalla y con los huecos intactos. Las tortugas
+ * avanzan además su ciclo de inmersión.
+ */
+export function advanceLanes(lanes: Lane[], dt: number): void {
+  const cycle = TURTLE_VISIBLE_S + TURTLE_SUBMERGED_S;
+  for (const lane of lanes) {
+    const delta = (lane.dir * lane.speed * dt) / CELL;
+    for (const e of lane.entities) {
+      e.col += delta;
+      if (lane.dir === 1 && e.col >= COLS) e.col -= lane.span;
+      else if (lane.dir === -1 && e.col + e.width <= 0) e.col += lane.span;
+      if (e.kind === "turtle") {
+        e.cycleT = ((e.cycleT ?? 0) + dt) % cycle;
+        e.submerged = e.cycleT >= TURTLE_VISIBLE_S;
+      }
+    }
+  }
+}
+
+// ── Salto de la rana ────────────────────────────────────────────────────────
+/**
+ * Inicia un salto de una celda. Parte de la celda más cercana (la rana puede ir
+ * a media celda sobre un tronco). Devuelve false, sin saltar, si lo impide un
+ * borde: laterales, o fuera de la fila de bocas y la de inicio.
+ */
+export function startHop(frog: Frog, dir: Dir): boolean {
+  let col = Math.round(frog.col);
+  let row = frog.row;
+  if (dir === "left") col -= 1;
+  else if (dir === "right") col += 1;
+  else if (dir === "up") row -= 1;
+  else row += 1;
+  if (col < 0 || col >= COLS || row < ROW_GOALS || row > ROW_START) {
+    return false;
+  }
+  frog.animating = true;
+  frog.animT = 0;
+  frog.targetCol = col;
+  frog.targetRow = row;
+  return true;
+}
+
+/** Avanza el salto `dtMs`. Devuelve true en el frame en que la rana aterriza. */
+export function advanceHop(frog: Frog, dtMs: number): boolean {
+  frog.animT += dtMs;
+  if (frog.animT < HOP_MS) return false;
+  frog.col = frog.targetCol;
+  frog.row = frog.targetRow;
+  frog.animating = false;
+  frog.animT = 0;
+  return true;
 }

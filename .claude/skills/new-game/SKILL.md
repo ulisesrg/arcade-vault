@@ -1,6 +1,6 @@
 ---
 name: new-game
-description: Genera la spec para añadir un juego real a Arcade Vault (motor canvas en TypeScript, integración en GamePlayer, fila en la tabla games, política RLS de scores y leaderboard), partiendo o no de un juego de references/started-games/. Solo escribe la spec; la implementación se hace luego con /spec-impl.
+description: Genera la spec para añadir un juego real a Arcade Vault (motor canvas en TypeScript, integración en GamePlayer, fila en la tabla games, política RLS de scores y leaderboard), partiendo o no de un juego de references/started-games/. Solo escribe la spec; la implementación se hace luego con /spec-impl-game.
 disable-model-invocation: true
 argument-hint: "carpeta de references/started-games (p. ej. 03-tetris) o descripción del juego"
 allowed-tools: Read, Glob, Grep, Write, AskUserQuestion, Bash(ls:*), Bash(cat:*), Bash(date:*), Bash(wc:*), Bash(grep:*)
@@ -110,7 +110,7 @@ Si aparece algo que abre otro frente (multijugador, controles táctiles, Auth, a
 6. Confirma al usuario:
    - Ruta del archivo.
    - Que está en `Borrador` y que la marque como `Aprobado` tras releerla.
-   - Siguiente paso: `/spec-impl NN-slug`.
+   - Siguiente paso: `/spec-impl-game NN-slug`.
    - **Para aquí.** No propongas implementarla.
 
 ## Reglas duras

@@ -21,7 +21,7 @@ Routes: `/`, `/biblioteca` (catalog with category chips), `/juegos/[id]` (detail
 
 - A `PostToolUse` hook on `Write|Edit` (`.claude/hooks/format-lint.sh`) runs Prettier and, on JS/TS files, `eslint --fix`; it exits 2 when either fails. Do not run Prettier by hand; fix what the hook reports.
 - Supabase MCP (`.mcp.json`, scoped to this project) handles migrations, type generation, advisors and SQL.
-- `spec`, `spec-impl` and `new-game` set `disable-model-invocation`: only the user can launch them.
+- `spec`, `spec-impl`, `spec-impl-game` and `new-game` set `disable-model-invocation`: only the user can launch them.
 
 ## Subagents
 
@@ -34,7 +34,7 @@ Definitions live in `.claude/agents/<name>.md`; their `description` says when to
 | `skin-designer` | Audit and implement the `clasico`/`neon`/`retro` skins of every game                         | `app/games/`, `app/components/` (canvas wrappers, skin provider, nav, player), `app/layout.tsx`, `app/globals.css`, `references/implemented-games.md`, `.claude/agent-memory/skin-designer/`    |
 | `mobile-porter` | Audit and complete the touch pad pattern of SPEC 11 (< 768 px) for every game and the player | `app/games/registry.ts` (only `touch`), `app/components/` (touch controls, player, canvas wrappers), `app/globals.css` (mobile block and canvas scaling), `.claude/agent-memory/mobile-porter/` |
 
-Workflow: `game-planner` decides → the user runs `/new-game` (spec) → `/spec-impl` (code). Jam: `game-jam` drafts variants in `specs/game-jam/<id>/` → the user picks one and copies it to `specs/NN-<id>-juego-real.md` → `/spec-impl`. After any `/spec-impl` of a new game, launch `skin-designer` so the game gets its skins, and `mobile-porter` so it gets its touch pad entry.
+Workflow: `game-planner` decides → the user runs `/new-game` (spec) → `/spec-impl-game` (code). Jam: `game-jam` drafts variants in `specs/game-jam/<id>/` → the user picks one and copies it to `specs/NN-<id>-juego-real.md` → `/spec-impl-game`. `/spec-impl-game` follows `/spec-impl` and then launches `skin-designer` (skins) and `mobile-porter` (touch pad entry), one after the other. If a new game was implemented with plain `/spec-impl`, launch both yourself in that order.
 
 ## Next.js version warning
 
@@ -44,7 +44,7 @@ Next.js 16.4.5 with React 19.3: APIs differ from older versions. Per `AGENTS.md`
 
 Usa siempre /frontend-design para diseñar la interfaz de usuario.
 
-Para añadir un juego real, usa `/new-game <carpeta de references/started-games/ o descripción>`: genera la spec del juego a partir de las specs 05 y 06; luego se implementa con `/spec-impl`. Para cualquier otra funcionalidad grande, primero `/spec <descripción>` y, una vez aprobada, `/spec-impl <NN-slug>`.
+Para añadir un juego real, usa `/new-game <carpeta de references/started-games/ o descripción>`: genera la spec del juego a partir de las specs 05 y 06; luego se implementa con `/spec-impl-game <NN-slug>`. Para cualquier otra funcionalidad grande, primero `/spec <descripción>` y, una vez aprobada, `/spec-impl <NN-slug>`.
 
 ## Architecture notes
 

@@ -1,6 +1,6 @@
 ---
 name: mobile-porter
-description: Revisa que todo juego real de Arcade Vault se juegue bien en el navegador del móvil (< 768 px) con el mando táctil de la spec 11, y completa lo que falte. Úsalo cuando pidan revisar o arreglar el móvil de los juegos o del reproductor, o tras añadir un juego nuevo con /spec-impl.
+description: Revisa que todo juego real de Arcade Vault se juegue bien en el navegador del móvil (< 768 px) con el mando táctil de la spec 11, y completa lo que falte. Úsalo cuando pidan revisar o arreglar el móvil de los juegos o del reproductor, o tras añadir un juego nuevo con /spec-impl o /spec-impl-game.
 tools: Read, Glob, Grep, Write, Edit, Bash
 model: sonnet
 memory: project

@@ -36,7 +36,7 @@ No puedes preguntar al usuario a mitad de trabajo. Cuando falte una decisión, l
    - La migración usa el siguiente `sort_order` y recrea `scores_insert_real_games` con la lista vigente más el nuevo `id`.
    - Todos los puntos aplicables de `checklist.md` aparecen en Scope, plan y criterios (motor, wrapper, registro, `REAL_GAME_IDS`, migración, tipos, cover, canvas en el CRT, assets si hay, `references/implemented-games.md`).
    - Sin assets externos salvo que existan en `references/source-assets/`; si no, todo con primitivas del canvas y sin sonido (queda en Out of scope).
-4. **README de la jam.** Escribe `specs/game-jam/<id>/README.md` con: tema recibido, fecha, ficha del juego (id, título, categoría, color, `sort_order` propuesto), tabla comparativa de variantes (mecánica, controles, HUD, duración, puntuación máxima, riesgo técnico), la variante que recomiendas y por qué, y el siguiente paso: copiar la elegida a `specs/NN-<id>-juego-real.md` (NN = mayor número de `specs/` + 1), cambiar su cabecera y lanzar `/spec-impl NN-<id>-juego-real`.
+4. **README de la jam.** Escribe `specs/game-jam/<id>/README.md` con: tema recibido, fecha, ficha del juego (id, título, categoría, color, `sort_order` propuesto), tabla comparativa de variantes (mecánica, controles, HUD, duración, puntuación máxima, riesgo técnico), la variante que recomiendas y por qué, y el siguiente paso: copiar la elegida a `specs/NN-<id>-juego-real.md` (NN = mayor número de `specs/` + 1), cambiar su cabecera y lanzar `/spec-impl-game NN-<id>-juego-real`.
 5. **Autocomprobación** antes de terminar:
    - Con `Grep`, no queda ningún hueco `<...>` de plantilla en las variantes.
    - Los títulos `##` coinciden con los de la spec 10 y en el mismo orden.

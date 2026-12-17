@@ -188,6 +188,7 @@ No se introducen nuevas tablas ni tipos TypeScript — se reutilizan `GameRow` y
 - [ ] La ruta `/games/frogger/play` carga sin errores de SSR ni de TypeScript.
 - [ ] El canvas (640 × 560) se renderiza con las tres zonas visualmente diferenciadas (carretera, río, zonas seguras, bocas destino).
 - [ ] La rana aparece centrada en la fila de inicio al cargar la partida.
+- [ ] Hasta pulsar la primera flecha no se mueve nada, el tiempo no corre y el canvas muestra «PULSA UNA FLECHA PARA EMPEZAR»; la primera flecha arranca la partida y se ejecuta como primer salto.
 - [ ] La rana salta exactamente una celda (40 px) por pulsación de tecla de dirección con animación de 120 ms.
 - [ ] La rana no puede salir por los bordes laterales.
 - [ ] Los coches y camiones se mueven horizontalmente en loop por sus carriles; se reintroducen por el lado opuesto al salir.
@@ -262,4 +263,8 @@ Esta spec nació como borrador de game jam, antes de fijarse el contrato de los 
 - **Velocidades en px/s con `dt` limitado**, equivalentes a las de px/frame de la spec a 60 fps.
 - **Controles táctiles.** Quedan fuera de esta spec, pero `touch` en el registry lleva las cuatro flechas activas. El resto del móvil lo revisa `mobile-porter`.
 - **Skins.** Se crea `clasico`; `neon` y `retro` las completa `skin-designer` al terminar.
+- **La partida empieza con la primera flecha.** Hasta entonces no se mueve nada (ni el tráfico ni el río) y el temporizador de ronda no corre; el canvas muestra «PULSA UNA FLECHA PARA EMPEZAR», como Víbora. La primera flecha arranca la partida y se ejecuta como primer salto. Motivo: con el reloj corriendo desde que carga la página, un jugador que tardaba en pulsar perdía las 3 vidas sin haber jugado (comprobado en el navegador). Los colores del mensaje viven en la paleta (`startText`, `startBackdrop`). Añade a los criterios de aceptación: «Hasta pulsar la primera flecha no se mueve nada y el tiempo no corre».
+- **Puntos por fila nueva, solo una vez por ronda** (según el texto original de la spec): `bestRow` solo se reinicia al completar la ronda, así que tras morir u ocupar una boca la rana no vuelve a puntuar por filas ya alcanzadas.
+- **Ocupar una boca reinicia el temporizador** de la rana siguiente, igual que al morir.
+- **Tiempo de ronda en niveles altos:** 15 s en el nivel 1, 0,5 s menos por nivel y mínimo de 8 s. La velocidad crece un 15 % por nivel sin tope.
 - **Fuera de alcance, sin cambios:** mosca en las bocas, cocodrilo disfrazado y animaciones de muerte elaboradas.

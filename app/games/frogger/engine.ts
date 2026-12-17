@@ -52,6 +52,8 @@ export interface FroggerHandle {
   destroy: () => void; // cancela el rAF y quita los listeners
 }
 
+const START_MESSAGE = "PULSA UNA FLECHA PARA EMPEZAR";
+
 const FACING_ANGLE: Record<Dir, number> = {
   up: 0,
   right: Math.PI / 2,
@@ -75,6 +77,7 @@ export function createFrogger(
   let facing: Dir = "up";
   let pendingDir: Dir | null = null; // un solo salto en espera mientras la rana salta
 
+  let started = false; // false hasta la primera flecha: nada se mueve ni corre el tiempo
   let finished = false; // sin vidas: el bucle ya no se reanuda
   let paused = false;
   let destroyed = false;
@@ -133,6 +136,13 @@ export function createFrogger(
   }
 
   function update(dt: number): void {
+    // Espera: la primera flecha arranca la partida y se ejecuta como primer salto.
+    if (!started) {
+      const dirs = input.drain();
+      if (dirs.length === 0) return;
+      started = true;
+      pendingDir = dirs[dirs.length - 1];
+    }
     // La entidad que sostiene a la rana la arrastra: se mueve antes que los carriles.
     rideFrog(state, dt);
     advanceLanes(state.lanes, dt);
@@ -392,12 +402,24 @@ export function createFrogger(
     c.fillRect(0, ROW_HUD * CELL + 31, CANVAS_W * ratio, 6);
   }
 
+  function drawStartMessage(c: CanvasRenderingContext2D): void {
+    const y = CANVAS_H * 0.5;
+    c.fillStyle = pal.startBackdrop;
+    c.fillRect(0, y - 28, CANVAS_W, 56);
+    c.font = "bold 26px monospace";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.fillStyle = pal.startText;
+    c.fillText(START_MESSAGE, CANVAS_W / 2, y);
+  }
+
   function draw(): void {
     const c = ctx!;
     drawZones(c);
     drawLanes(c);
     drawPlayer(c);
     drawHud(c);
+    if (!started) drawStartMessage(c);
   }
 
   // ── Bucle ───────────────────────────────────────────────────────────────────

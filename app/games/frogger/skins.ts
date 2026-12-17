@@ -31,6 +31,8 @@ export interface FroggerPalette {
   // HUD interno
   hudText: string;
   hudOutline: string;
+  startText: string; // mensaje de espera «PULSA UNA FLECHA…»
+  startBackdrop: string;
   timeOk: string;
   timeWarn: string;
   timeLow: string;
@@ -62,6 +64,8 @@ const clasico: FroggerPalette = {
   frogPupil: "#05060f",
   hudText: "#ffffff",
   hudOutline: "#05060f",
+  startText: "#00f5ff",
+  startBackdrop: "rgba(5, 6, 15, 0.75)",
   timeOk: "#39ff14",
   timeWarn: "#f5c542",
   timeLow: "#e63946",

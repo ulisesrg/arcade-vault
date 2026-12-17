@@ -157,6 +157,34 @@ export function createFrogger(
     sync();
   }
 
+  // ── Draw: utilidades ────────────────────────────────────────────────────────
+  /** Enciende el brillo (si la skin lo tiene); `glowOff` lo restablece tras el trazo. */
+  function glowOn(c: CanvasRenderingContext2D, color: string): void {
+    if (pal.glow <= 0) return;
+    c.shadowColor = color;
+    c.shadowBlur = pal.glow;
+  }
+
+  function glowOff(c: CanvasRenderingContext2D): void {
+    if (pal.glow > 0) c.shadowBlur = 0;
+  }
+
+  /** Con `blocky` redondea a píxel entero para bordes duros. */
+  function px(v: number): number {
+    return pal.blocky ? Math.round(v) : v;
+  }
+
+  /** Rueda: círculo, o cuadrado en `blocky`. */
+  function wheel(c: CanvasRenderingContext2D, x: number, y: number): void {
+    if (pal.blocky) {
+      c.fillRect(px(x) - 4, px(y) - 4, 8, 8);
+      return;
+    }
+    c.beginPath();
+    c.arc(x, y, 4, 0, Math.PI * 2);
+    c.fill();
+  }
+
   // ── Draw: zonas ─────────────────────────────────────────────────────────────
   function fillRows(c: CanvasRenderingContext2D, from: number, to: number) {
     c.fillRect(0, from * CELL, CANVAS_W, (to - from + 1) * CELL);
@@ -176,6 +204,22 @@ export function createFrogger(
     fillRows(c, ROW_ROAD_TOP, ROW_ROAD_BOT);
     c.fillStyle = pal.safe;
     fillRows(c, ROW_START, ROW_START);
+
+    // Olas del río: guiones desfasados por carril (solo si la skin los define).
+    if (pal.riverWave) {
+      c.strokeStyle = pal.riverWave;
+      c.lineWidth = 2;
+      c.setLineDash([10, 38]);
+      for (let row = ROW_RIVER_TOP; row <= ROW_RIVER_BOT; row++) {
+        c.lineDashOffset = row * 17;
+        c.beginPath();
+        c.moveTo(0, row * CELL + CELL / 2);
+        c.lineTo(CANVAS_W, row * CELL + CELL / 2);
+        c.stroke();
+      }
+      c.setLineDash([]);
+      c.lineDashOffset = 0;
+    }
 
     // Marcas entre carriles de la carretera.
     c.strokeStyle = pal.roadMarking;
@@ -198,7 +242,9 @@ export function createFrogger(
       c.fillRect(x, y, w, CELL - 8);
       c.strokeStyle = pal.goalBorder;
       c.lineWidth = 2;
+      glowOn(c, pal.goalBorder);
       c.strokeRect(x + 1, y + 1, w - 2, CELL - 10);
+      glowOff(c);
       if (state.goals[i])
         drawFrog(c, x + w / 2, y + (CELL - 8) / 2, "up", 1, 0);
     }
@@ -206,60 +252,61 @@ export function createFrogger(
 
   // ── Draw: entidades ─────────────────────────────────────────────────────────
   function drawCar(c: CanvasRenderingContext2D, lane: Lane, e: Entity): void {
-    const x = e.col * CELL + 3;
+    const x = px(e.col * CELL + 3);
     const y = lane.row * CELL + 7;
-    const w = e.width * CELL - 6;
+    const w = px(e.width * CELL - 6);
     const h = CELL - 14;
-    c.fillStyle = pal.cars[e.variant % pal.cars.length];
+    const body = pal.cars[e.variant % pal.cars.length];
+    c.fillStyle = body;
+    glowOn(c, body);
     c.beginPath();
-    c.roundRect(x, y, w, h, 5);
+    c.roundRect(x, y, w, h, pal.blocky ? 0 : 5);
     c.fill();
+    glowOff(c);
     // Parabrisas en el lado hacia el que avanza.
     c.fillStyle = pal.carWheel;
     c.fillRect(lane.dir === 1 ? x + w - 12 : x + 5, y + 3, 7, h - 6);
     // Ruedas.
     for (const fx of [0.2, 0.8]) {
-      for (const fy of [0, 1]) {
-        c.beginPath();
-        c.arc(x + w * fx, y + h * fy, 4, 0, Math.PI * 2);
-        c.fill();
-      }
+      for (const fy of [0, 1]) wheel(c, x + w * fx, y + h * fy);
     }
   }
 
   function drawTruck(c: CanvasRenderingContext2D, lane: Lane, e: Entity): void {
-    const x = e.col * CELL + 2;
+    const x = px(e.col * CELL + 2);
     const y = lane.row * CELL + 6;
-    const w = e.width * CELL - 4;
+    const w = px(e.width * CELL - 4);
     const h = CELL - 12;
     const cab = CELL * 0.8;
     const trailerX = lane.dir === 1 ? x : x + cab;
     const cabX = lane.dir === 1 ? x + w - cab : x;
     c.fillStyle = pal.truck;
-    c.fillRect(trailerX, y, w - cab, h);
+    glowOn(c, pal.truck);
+    c.fillRect(px(trailerX), y, px(w - cab), h);
+    glowOff(c);
     c.fillStyle = pal.truckCab;
+    glowOn(c, pal.truckCab);
     c.beginPath();
-    c.roundRect(cabX, y, cab, h, 4);
+    c.roundRect(px(cabX), y, cab, h, pal.blocky ? 0 : 4);
     c.fill();
+    glowOff(c);
     c.fillStyle = pal.carWheel;
     for (const fx of [0.15, 0.5, 0.85]) {
-      for (const fy of [0, 1]) {
-        c.beginPath();
-        c.arc(x + w * fx, y + h * fy, 4, 0, Math.PI * 2);
-        c.fill();
-      }
+      for (const fy of [0, 1]) wheel(c, x + w * fx, y + h * fy);
     }
   }
 
   function drawLog(c: CanvasRenderingContext2D, lane: Lane, e: Entity): void {
-    const x = e.col * CELL + 1;
+    const x = px(e.col * CELL + 1);
     const y = lane.row * CELL + 5;
-    const w = e.width * CELL - 2;
+    const w = px(e.width * CELL - 2);
     const h = CELL - 10;
     c.fillStyle = pal.log;
+    glowOn(c, pal.log);
     c.beginPath();
-    c.roundRect(x, y, w, h, 8);
+    c.roundRect(x, y, w, h, pal.blocky ? 0 : 8);
     c.fill();
+    glowOff(c);
     c.strokeStyle = pal.logGrain;
     c.lineWidth = 2;
     c.beginPath();
@@ -274,22 +321,42 @@ export function createFrogger(
     const cy = (lane.row + 0.5) * CELL;
     for (let i = 0; i < e.width; i++) {
       const cx = (e.col + i + 0.5) * CELL;
+      const tx = px(cx);
+      const ty = px(cy);
       if (e.submerged) {
         c.strokeStyle = pal.turtleSubmerged;
         c.lineWidth = 2;
-        c.beginPath();
-        c.arc(cx, cy, 14, 0, Math.PI * 2);
-        c.stroke();
+        if (pal.turtleSubmergedDash > 0) {
+          c.setLineDash([pal.turtleSubmergedDash, pal.turtleSubmergedDash]);
+        }
+        if (pal.blocky) {
+          c.strokeRect(tx - 14, ty - 14, 28, 28);
+        } else {
+          c.beginPath();
+          c.arc(cx, cy, 14, 0, Math.PI * 2);
+          c.stroke();
+        }
+        c.setLineDash([]);
         continue;
       }
       c.fillStyle = pal.turtle;
-      c.beginPath();
-      c.arc(cx, cy, 15, 0, Math.PI * 2);
-      c.fill();
+      glowOn(c, pal.turtle);
+      if (pal.blocky) {
+        c.fillRect(tx - 15, ty - 15, 30, 30);
+      } else {
+        c.beginPath();
+        c.arc(cx, cy, 15, 0, Math.PI * 2);
+        c.fill();
+      }
+      glowOff(c);
       c.fillStyle = pal.turtleShell;
-      c.beginPath();
-      c.arc(cx, cy, 9, 0, Math.PI * 2);
-      c.fill();
+      if (pal.blocky) {
+        c.fillRect(tx - 9, ty - 9, 18, 18);
+      } else {
+        c.beginPath();
+        c.arc(cx, cy, 9, 0, Math.PI * 2);
+        c.fill();
+      }
     }
   }
 
@@ -318,33 +385,48 @@ export function createFrogger(
     c.translate(cx, cy);
     c.rotate(FACING_ANGLE[dir]);
     c.scale(scale, scale);
-    c.shadowColor = pal.frog;
-    c.shadowBlur = pal.glow;
+    glowOn(c, pal.frog);
     c.fillStyle = pal.frog;
     // Patas: cortas en reposo, extendidas en el salto.
     const reach = 11 + jump * 6;
     for (const sx of [-1, 1]) {
       for (const sy of [-1, 1]) {
+        if (pal.blocky) {
+          c.fillRect(Math.round(sx * reach) - 4, sy * 8 - 3, 8, 6);
+          continue;
+        }
         c.beginPath();
         c.ellipse(sx * reach, sy * 8, 5, 3.5, sx * sy * 0.5, 0, Math.PI * 2);
         c.fill();
       }
     }
-    // Cuerpo: elipse de 28 × 24.
-    c.beginPath();
-    c.ellipse(0, 0, 14, 12, 0, 0, Math.PI * 2);
-    c.fill();
-    c.shadowBlur = 0;
+    // Cuerpo: elipse de 28 × 24 (rectángulo de 26 × 22 en `blocky`).
+    if (pal.blocky) {
+      c.fillRect(-13, -11, 26, 22);
+    } else {
+      c.beginPath();
+      c.ellipse(0, 0, 14, 12, 0, 0, Math.PI * 2);
+      c.fill();
+    }
+    glowOff(c);
     // Ojos.
     for (const sx of [-1, 1]) {
       c.fillStyle = pal.frogEye;
-      c.beginPath();
-      c.arc(sx * 7, -8, 4, 0, Math.PI * 2);
-      c.fill();
+      if (pal.blocky) {
+        c.fillRect(sx * 7 - 3, -11, 6, 6);
+      } else {
+        c.beginPath();
+        c.arc(sx * 7, -8, 4, 0, Math.PI * 2);
+        c.fill();
+      }
       c.fillStyle = pal.frogPupil;
-      c.beginPath();
-      c.arc(sx * 7, -9, 2, 0, Math.PI * 2);
-      c.fill();
+      if (pal.blocky) {
+        c.fillRect(sx * 7 - 1, -10, 2, 3);
+      } else {
+        c.beginPath();
+        c.arc(sx * 7, -9, 2, 0, Math.PI * 2);
+        c.fill();
+      }
     }
     c.restore();
   }
@@ -374,7 +456,7 @@ export function createFrogger(
   function drawHud(c: CanvasRenderingContext2D): void {
     c.font = "bold 18px monospace";
     c.textBaseline = "top";
-    c.lineJoin = "round";
+    c.lineJoin = pal.blocky ? "miter" : "round";
     c.lineWidth = 4;
     c.strokeStyle = pal.hudOutline;
     c.fillStyle = pal.hudText;
@@ -399,7 +481,9 @@ export function createFrogger(
     const ratio = state.timeLeft / roundTimeFor(state.level);
     c.fillStyle =
       ratio > 0.5 ? pal.timeOk : ratio > 0.25 ? pal.timeWarn : pal.timeLow;
-    c.fillRect(0, ROW_HUD * CELL + 31, CANVAS_W * ratio, 6);
+    glowOn(c, c.fillStyle as string);
+    c.fillRect(0, ROW_HUD * CELL + 31, px(CANVAS_W * ratio), 6);
+    glowOff(c);
   }
 
   function drawStartMessage(c: CanvasRenderingContext2D): void {

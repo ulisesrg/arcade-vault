@@ -29,6 +29,7 @@ export const GOAL_COLS: readonly number[] = [1, 5, 9, 13, 17]; // primera column
 export const START_COL = 10;
 export const INITIAL_LIVES = 3;
 export const HOP_MS = 120; // duración del salto de una celda
+export const FROG_HITBOX_MARGIN = 0.15; // celdas a cada lado: el cuerpo (28 px) mide 0,7 de celda
 
 // ── Tiempo de ronda ──────────────────────────────────────────────────────────
 export const ROUND_TIME_S = 15;

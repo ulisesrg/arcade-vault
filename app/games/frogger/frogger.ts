@@ -1,16 +1,24 @@
-// Lógica pura de Frogger: tipos y construcción de carriles. Sin `ctx`, sin DOM, sin
-// temporizadores. Las colisiones y las rondas llegan en los pasos siguientes.
+// Lógica pura de Frogger: tipos, carriles, colisiones, puntuación y rondas. Sin
+// `ctx`, sin DOM, sin temporizadores. El estado se muta en sitio.
 
 import {
   COLS,
+  FROG_HITBOX_MARGIN,
+  GOAL_COLS,
+  GOAL_WIDTH,
   HOP_MS,
   INITIAL_LIVES,
   MIN_ROUND_TIME_S,
+  POINTS_PER_GOAL,
+  POINTS_PER_ROUND,
+  POINTS_PER_ROW,
+  POINTS_PER_SECOND_LEFT,
   RIVER_SPEED_MAX,
   RIVER_SPEED_MIN,
   ROAD_SPEED_MAX,
   ROAD_SPEED_MIN,
   ROW_GOALS,
+  ROW_RIVER_BOT,
   ROW_RIVER_TOP,
   ROW_ROAD_TOP,
   ROW_START,
@@ -332,4 +340,126 @@ export function advanceHop(frog: Frog, dtMs: number): boolean {
   frog.animating = false;
   frog.animT = 0;
   return true;
+}
+
+// ── Colisiones y apoyo ──────────────────────────────────────────────────────
+/** Posición de la rana en celdas; durante un salto, la interpolada. */
+export function frogPosition(frog: Frog): { col: number; row: number } {
+  if (!frog.animating) return { col: frog.col, row: frog.row };
+  const t = Math.min(frog.animT / HOP_MS, 1);
+  return {
+    col: frog.col + (frog.targetCol - frog.col) * t,
+    row: t < 0.5 ? frog.row : frog.targetRow,
+  };
+}
+
+/** Un vehículo toca a la rana (también en pleno salto, con la fila interpolada). */
+export function checkRoadCollision(frog: Frog, lanes: Lane[]): boolean {
+  const { col, row } = frogPosition(frog);
+  const lane = lanes.find((l) => l.kind === "road" && l.row === row);
+  if (!lane) return false;
+  const left = col + FROG_HITBOX_MARGIN;
+  const right = col + 1 - FROG_HITBOX_MARGIN;
+  return lane.entities.some((e) => left < e.col + e.width && right > e.col);
+}
+
+/**
+ * Entidad del río que sostiene a la rana, o null. Solo cuenta con la rana
+ * quieta en un carril de río; el centro de la rana debe caer sobre la entidad y
+ * una tortuga sumergida no sostiene.
+ */
+export function getSupport(
+  frog: Frog,
+  lanes: Lane[],
+): { lane: Lane; entity: Entity } | null {
+  if (frog.animating) return null;
+  const lane = lanes.find((l) => l.kind === "river" && l.row === frog.row);
+  if (!lane) return null;
+  const center = frog.col + 0.5;
+  const entity = lane.entities.find(
+    (e) => !e.submerged && center >= e.col && center < e.col + e.width,
+  );
+  return entity ? { lane, entity } : null;
+}
+
+/** La entidad que la sostiene arrastra a la rana. Llamar antes de `advanceLanes`. */
+export function rideFrog(state: FroggerState, dt: number): void {
+  const support = getSupport(state.frog, state.lanes);
+  if (!support) return;
+  state.frog.col += (support.lane.dir * support.lane.speed * dt) / CELL;
+}
+
+/**
+ * Muertes continuas: tiempo agotado, vehículo, agua (sin apoyo, también si la
+ * tortuga se sumerge bajo la rana) y salir por los bordes sobre el río.
+ */
+export function checkHazards(state: FroggerState): boolean {
+  const frog = state.frog;
+  if (state.timeLeft <= 0) return true;
+  if (checkRoadCollision(frog, state.lanes)) return true;
+  const inRiver =
+    !frog.animating && frog.row >= ROW_RIVER_TOP && frog.row <= ROW_RIVER_BOT;
+  if (!inRiver) return false;
+  if (!getSupport(frog, state.lanes)) return true;
+  const center = frog.col + 0.5;
+  return center < 0 || center > COLS;
+}
+
+// ── Aterrizaje, vidas y rondas ──────────────────────────────────────────────
+/** Rana nueva en la salida con el tiempo de ronda completo. */
+export function respawn(state: FroggerState): void {
+  state.frog = createFrog();
+  state.timeLeft = roundTimeFor(state.level);
+}
+
+/** Cierra la ronda: bonus, nivel nuevo, bocas vacías y tráfico más rápido. */
+export function completeRound(state: FroggerState): void {
+  state.score += POINTS_PER_ROUND;
+  state.level += 1;
+  state.goals = state.goals.map(() => false);
+  state.lanes = buildLanes(state.level);
+  state.bestRow = ROW_START;
+  respawn(state);
+}
+
+export type LandingResult = "none" | "goal" | "round" | "dead";
+
+/**
+ * Resuelve la celda donde acaba de aterrizar la rana: puntos por fila nueva y,
+ * en la fila de bocas, ocupar una libre (muerte si no hay boca o está ocupada).
+ * La muerte por vehículo o agua la detecta `checkHazards`.
+ */
+export function resolveLanding(state: FroggerState): LandingResult {
+  const frog = state.frog;
+  if (frog.row < state.bestRow) {
+    state.score += (state.bestRow - frog.row) * POINTS_PER_ROW;
+    state.bestRow = frog.row;
+  }
+  if (frog.row !== ROW_GOALS) return "none";
+
+  const mouth = GOAL_COLS.findIndex(
+    (first) => frog.col >= first && frog.col < first + GOAL_WIDTH,
+  );
+  if (mouth < 0 || state.goals[mouth]) return "dead";
+
+  state.goals[mouth] = true;
+  state.score +=
+    POINTS_PER_GOAL + Math.floor(state.timeLeft) * POINTS_PER_SECOND_LEFT;
+  if (state.goals.every(Boolean)) {
+    completeRound(state);
+    return "round";
+  }
+  respawn(state);
+  return "goal";
+}
+
+/** Resta una vida y recoloca la rana. Devuelve true si no quedan vidas. */
+export function loseLife(state: FroggerState): boolean {
+  state.lives -= 1;
+  if (state.lives <= 0) {
+    state.lives = 0;
+    return true;
+  }
+  respawn(state);
+  return false;
 }

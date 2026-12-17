@@ -24,7 +24,11 @@ import {
 import {
   advanceHop,
   advanceLanes,
+  checkHazards,
   createInitialState,
+  loseLife,
+  resolveLanding,
+  rideFrog,
   roundTimeFor,
   startHop,
   type Entity,
@@ -71,6 +75,7 @@ export function createFrogger(
   let facing: Dir = "up";
   let pendingDir: Dir | null = null; // un solo salto en espera mientras la rana salta
 
+  let finished = false; // sin vidas: el bucle ya no se reanuda
   let paused = false;
   let destroyed = false;
   let rafId: number | null = null;
@@ -80,6 +85,7 @@ export function createFrogger(
   let lastScore = 0;
   let lastLives = -1;
   let lastLevel = 0;
+  let gameOverNotified = false;
 
   function sync(): void {
     if (state.score !== lastScore) {
@@ -107,11 +113,37 @@ export function createFrogger(
     }
   }
 
+  /** Quita una vida; sin vidas, termina la partida. */
+  function die(): void {
+    const over = loseLife(state);
+    facing = "up";
+    pendingDir = null;
+    sync(); // onLives(n) antes que onGameOver
+    if (over) finish();
+  }
+
+  function finish(): void {
+    finished = true;
+    input.detach();
+    draw(); // último frame con el HUD
+    if (!gameOverNotified) {
+      gameOverNotified = true;
+      callbacks.onGameOver();
+    }
+  }
+
   function update(dt: number): void {
+    // La entidad que sostiene a la rana la arrastra: se mueve antes que los carriles.
+    rideFrog(state, dt);
     advanceLanes(state.lanes, dt);
     applyInput();
-    if (state.frog.animating) advanceHop(state.frog, dt * 1000);
+    if (state.frog.animating && advanceHop(state.frog, dt * 1000)) {
+      const result = resolveLanding(state);
+      if (result === "dead") return die();
+      if (result !== "none") facing = "up"; // la rana vuelve a la salida
+    }
     state.timeLeft = Math.max(0, state.timeLeft - dt);
+    if (checkHazards(state)) return die();
     sync();
   }
 
@@ -371,10 +403,11 @@ export function createFrogger(
   // ── Bucle ───────────────────────────────────────────────────────────────────
   function loop(ts: number): void {
     rafId = null;
-    if (destroyed || paused) return;
+    if (destroyed || paused || finished) return;
     const dt = lastTime === null ? 0 : Math.min((ts - lastTime) / 1000, MAX_DT);
     lastTime = ts;
     update(dt);
+    if (finished) return; // finish() ya dibujó el último frame y avisó
     draw();
     rafId = requestAnimationFrame(loop);
   }
@@ -403,6 +436,7 @@ export function createFrogger(
     resume() {
       if (destroyed || !paused) return;
       paused = false;
+      if (finished) return; // tras el fin, resume no revive el bucle
       // Evita el salto de dt tras la pausa.
       lastTime = null;
       input.setActive(true);
@@ -410,8 +444,8 @@ export function createFrogger(
     },
     setSkin(id) {
       pal = FROGGER_SKINS[id];
-      // En pausa no corre el bucle: redibuja para ver el cambio.
-      if (!destroyed && paused) draw();
+      // En pausa o tras el fin no corre el bucle: redibuja para ver el cambio.
+      if (!destroyed && (paused || finished)) draw();
     },
     destroy() {
       if (destroyed) return;

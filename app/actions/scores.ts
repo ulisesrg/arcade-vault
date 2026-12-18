@@ -4,9 +4,15 @@ import { createClient } from "@/app/lib/supabase/server";
 
 export type SaveScoreResult = { ok: true } | { ok: false; error: string };
 
-// Juegos reales: Asteroids, Tetris, Arkanoid y Víbora (la política RLS `scores_insert_real_games`
+// Juegos reales: Asteroids, Tetris, Arkanoid, Víbora y Frogger (la política RLS `scores_insert_real_games`
 // de `scores` también lo exige). Cada juego real nuevo se añade aquí y en la política.
-const REAL_GAME_IDS = new Set(["asteroids", "tetris", "arkanoid", "snake"]);
+const REAL_GAME_IDS = new Set([
+  "asteroids",
+  "tetris",
+  "arkanoid",
+  "snake",
+  "frogger",
+]);
 const MAX_NAME = 10;
 const MAX_SCORE = 10_000_000;
 

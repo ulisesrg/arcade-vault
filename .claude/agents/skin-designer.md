@@ -1,6 +1,6 @@
 ---
 name: skin-designer
-description: Revisa que todo juego real de Arcade Vault tenga las skins clásico (default), neón y retro, y configura las que falten, todas legibles en modo oscuro. Úsalo cuando pidan auditar o crear skins/temas visuales de los juegos, o tras añadir un juego nuevo con /spec-impl.
+description: Revisa que todo juego real de Arcade Vault tenga las skins clásico (default), neón y retro, y configura las que falten, todas legibles en modo oscuro. Úsalo cuando pidan auditar o crear skins/temas visuales de los juegos, o tras añadir un juego nuevo con /spec-impl o /spec-impl-game.
 tools: Read, Glob, Grep, Write, Edit, Bash, mcp__playwright__browser_navigate, mcp__playwright__browser_take_screenshot, mcp__playwright__browser_evaluate, mcp__playwright__browser_click
 model: sonnet
 memory: project

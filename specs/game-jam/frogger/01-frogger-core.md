@@ -188,6 +188,8 @@ No se introducen nuevas tablas ni tipos TypeScript — se reutilizan `GameRow` y
 - [ ] La ruta `/games/frogger/play` carga sin errores de SSR ni de TypeScript.
 - [ ] El canvas (640 × 560) se renderiza con las tres zonas visualmente diferenciadas (carretera, río, zonas seguras, bocas destino).
 - [ ] La rana aparece centrada en la fila de inicio al cargar la partida.
+- [ ] La fila de bocas se distingue visualmente de la salida y de la zona de descanso en las tres skins (seto con textura frente a césped liso); solo las bocas son destino.
+- [ ] Una flecha pulsada durante el último salto no se ejecuta tras ocupar una boca ni tras completar la ronda.
 - [ ] Hasta pulsar la primera flecha no se mueve nada, el tiempo no corre y el canvas muestra «PULSA UNA FLECHA PARA EMPEZAR»; la primera flecha arranca la partida y se ejecuta como primer salto.
 - [ ] La rana salta exactamente una celda (40 px) por pulsación de tecla de dirección con animación de 120 ms.
 - [ ] La rana no puede salir por los bordes laterales.
@@ -264,6 +266,8 @@ Esta spec nació como borrador de game jam, antes de fijarse el contrato de los 
 - **Controles táctiles.** Quedan fuera de esta spec, pero `touch` en el registry lleva las cuatro flechas activas. El resto del móvil lo revisa `mobile-porter`.
 - **Skins.** Se crea `clasico`; `neon` y `retro` las completa `skin-designer` al terminar.
 - **La partida empieza con la primera flecha.** Hasta entonces no se mueve nada (ni el tráfico ni el río) y el temporizador de ronda no corre; el canvas muestra «PULSA UNA FLECHA PARA EMPEZAR», como Víbora. La primera flecha arranca la partida y se ejecuta como primer salto. Motivo: con el reloj corriendo desde que carga la página, un jugador que tardaba en pulsar perdía las 3 vidas sin haber jugado (comprobado en el navegador). Los colores del mensaje viven en la paleta (`startText`, `startBackdrop`). Añade a los criterios de aceptación: «Hasta pulsar la primera flecha no se mueve nada y el tiempo no corre».
+- **La fila de bocas se dibuja como un seto, no como césped.** Al probarlo, un jugador intentó descansar en esa franja porque tenía el mismo verde liso que la salida y la zona de descanso del medio, y murió (solo valen las 5 bocas; el resto de la fila mata, como pide el Scope). Ahora fuera de las bocas hay un seto con textura (matorrales redondeados en `clasico` y `neon`; tablero de bloques negro y verde en `retro`), mientras que la salida y la zona de descanso quedan como césped liso. La paleta sustituye `goalZone` por `hedge` y `hedgeLeaf`. La muerte al caer en el seto se mantiene.
+- **Una flecha pulsada durante el salto no se hereda tras ocupar una boca.** Se guarda un solo salto en espera mientras la rana salta; al ocupar una boca o completar la ronda, la rana reaparece en la salida y esa flecha se descarta (antes solo se descartaba al morir y se ejecutaba sola, con un +10 no pedido).
 - **Puntos por fila nueva, solo una vez por ronda** (según el texto original de la spec): `bestRow` solo se reinicia al completar la ronda, así que tras morir u ocupar una boca la rana no vuelve a puntuar por filas ya alcanzadas.
 - **Ocupar una boca reinicia el temporizador** de la rana siguiente, igual que al morir.
 - **Tiempo de ronda en niveles altos:** 15 s en el nivel 1, 0,5 s menos por nivel y mínimo de 8 s. La velocidad crece un 15 % por nivel sin tope.

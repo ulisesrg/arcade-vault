@@ -12,7 +12,9 @@ export interface FroggerPalette {
   /** Trazos de ola sobre el río (""= sin olas). Ayudan a distinguir río y carretera sin depender del tono. */
   riverWave: string;
   safe: string;
-  goalZone: string;
+  /** Seto de la fila de bocas: debe distinguirse de `safe`, que es lo único seguro. */
+  hedge: string;
+  hedgeLeaf: string; // matorrales (círculos) o bloques (en `blocky`) sobre el seto
   goalMouth: string;
   goalBorder: string;
   // Entidades
@@ -52,7 +54,8 @@ const clasico: FroggerPalette = {
   river: "#0b2a5c",
   riverWave: "",
   safe: "#0e3b1a",
-  goalZone: "#0e3b1a",
+  hedge: "#12461c",
+  hedgeLeaf: "#2f9d3a",
   goalMouth: "#05200d",
   goalBorder: "#f5c542",
   cars: ["#e63946", "#f5c542", "#3a86ff"],
@@ -89,7 +92,8 @@ const neon: FroggerPalette = {
   river: "#081f4d",
   riverWave: "rgba(0, 245, 255, 0.28)",
   safe: "#07301f",
-  goalZone: "#07301f",
+  hedge: "#06402a",
+  hedgeLeaf: "#00c27a",
   goalMouth: "#02050a",
   goalBorder: "#f5ff00",
   cars: ["#ff006e", "#00f5ff", "#ff8a00"],
@@ -125,7 +129,8 @@ const retro: FroggerPalette = {
   river: "#0000aa",
   riverWave: "#55ffff",
   safe: "#00aa00",
-  goalZone: "#00aa00",
+  hedge: "#000000",
+  hedgeLeaf: "#00aa00",
   goalMouth: "#000000",
   goalBorder: "#ffffff",
   cars: ["#55ffff", "#ff55ff", "#ffffff"],

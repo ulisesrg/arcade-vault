@@ -150,7 +150,11 @@ export function createFrogger(
     if (state.frog.animating && advanceHop(state.frog, dt * 1000)) {
       const result = resolveLanding(state);
       if (result === "dead") return die();
-      if (result !== "none") facing = "up"; // la rana vuelve a la salida
+      if (result !== "none") {
+        // La rana vuelve a la salida: una flecha pulsada durante el salto no debe ejecutarse allí.
+        facing = "up";
+        pendingDir = null;
+      }
     }
     state.timeLeft = Math.max(0, state.timeLeft - dt);
     if (checkHazards(state)) return die();
@@ -190,12 +194,41 @@ export function createFrogger(
     c.fillRect(0, from * CELL, CANVAS_W, (to - from + 1) * CELL);
   }
 
+  /**
+   * Fila de bocas: seto con textura (matorrales, o bloques en `blocky`). Solo las
+   * bocas valen; el resto mata, así que no debe parecer césped de descanso.
+   */
+  function drawHedge(c: CanvasRenderingContext2D): void {
+    const y0 = ROW_GOALS * CELL;
+    c.fillStyle = pal.hedge;
+    c.fillRect(0, y0, CANVAS_W, CELL);
+    c.fillStyle = pal.hedgeLeaf;
+    const unit = CELL / 2;
+    for (let i = 0; i < CANVAS_W / unit; i++) {
+      if (pal.blocky) {
+        for (let j = 0; j < 2; j++) {
+          if ((i + j) % 2 === 0)
+            c.fillRect(i * unit, y0 + j * unit, unit, unit);
+        }
+      } else {
+        c.beginPath();
+        c.arc(
+          (i + 0.5) * unit,
+          y0 + (i % 2 === 0 ? 11 : 29),
+          11,
+          0,
+          Math.PI * 2,
+        );
+        c.fill();
+      }
+    }
+  }
+
   function drawZones(c: CanvasRenderingContext2D): void {
     c.fillStyle = pal.background;
     c.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-    c.fillStyle = pal.goalZone;
-    fillRows(c, ROW_GOALS, ROW_GOALS);
+    drawHedge(c);
     c.fillStyle = pal.river;
     fillRows(c, ROW_RIVER_TOP, ROW_RIVER_BOT);
     c.fillStyle = pal.safe;
